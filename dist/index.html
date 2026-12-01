@@ -135,21 +135,23 @@
       <div class="sec-head reveal" data-r="up">
         <p class="caption">04 · Case files</p>
         <h2 class="h2 split">Selected work <span class="count" id="work-count"></span></h2>
-        <p class="sub">Scroll to swing along the web. New this year: <span class="burst burst-sm">NEW</span></p>
+        <p class="sub">Scroll: every project flies in and gets caught on the web. <span class="burst burst-sm">NEW</span> = this year.</p>
       </div>
       <div class="work-tools reveal" data-r="up">
-        <div class="filters" role="tablist" aria-label="Filter projects" id="filters"></div>
-        <p class="work-counter" aria-live="polite"><b id="work-now">01</b> / <span id="work-total">21</span></p>
+        <div class="filters" role="tablist" aria-label="Highlight projects" id="filters"></div>
+        <p class="work-counter" aria-live="polite"><b id="work-now">00</b> / <span id="work-total">21</span> <small>caught</small></p>
       </div>
     </div>
-    <div class="web-stage">
-      <svg class="web-corner wc-l" viewBox="0 0 300 300" aria-hidden="true"><g id="wc-l"></g></svg>
-      <svg class="web-corner wc-r" viewBox="0 0 300 300" aria-hidden="true"><g id="wc-r"></g></svg>
-      <div class="work-track" id="work-grid">
-        <svg class="strand" id="strand" aria-hidden="true"><path class="strand-glow"/><path class="strand-line"/></svg>
+    <div class="web-stage" id="web-stage">
+      <div class="web-plane" id="web-plane">
+        <div class="web-inner" id="web-inner">
+          <svg class="big-web" id="big-web" aria-hidden="true"></svg>
+          <svg class="web-spider" viewBox="-30 -34 60 68" aria-hidden="true"><path class="ws-thread" d="M0-30V-400"/><ellipse cx="0" cy="-8" rx="8" ry="9"/><ellipse class="ws-abd" cx="0" cy="13" rx="11.5" ry="15"/><path d="M-6-10-24-26-30-14M6-10 24-26 30-14M-7-6-28-8-34 2M7-6 28-8 34 2M-7-2-26 14-30 28M7-2 26 14 30 28M-6 2-18 26-18 40M6 2 18 26 18 40"/></svg>
+          <div id="work-grid" class="catch-layer"></div>
+        </div>
       </div>
-      <svg class="strand-spider" viewBox="-14 -16 28 32" aria-hidden="true"><path d="M0-14V-40"/><ellipse cx="0" cy="-4" rx="3.6" ry="4"/><ellipse cx="0" cy="6" rx="5.2" ry="6.8"/><path d="M-3-5-11-12M3-5 11-12M-3-3-12-3M3-3 12-3M-3 0-11 8M3 0 11 8M-3 2-9 14M3 2 9 14"/></svg>
-      <div class="work-progress" aria-hidden="true"><i></i></div>
+      <aside class="catch-detail" id="catch-detail" aria-live="polite"></aside>
+      <p class="catch-hint" id="catch-hint">Keep scrolling: projects incoming ↓</p>
     </div>
   </div>
 </section>

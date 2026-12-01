@@ -32,18 +32,19 @@ function cardHTML(p, i) {
 }
 function renderWork() {
   const sorted = [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  // each card hangs on its own thread: knot on the strand, a thread, then the card (pivot = the knot)
-  $('#work-grid').insertAdjacentHTML('beforeend', sorted.map((p, i) => `<div class="hang" data-cat="${esc(p.category)}"><span class="knot"></span><i class="thread"></i><div class="hang-card">${cardHTML(p, i)}</div></div>`).join(''));
+  // each project is a comic tile that gets caught on the web; the tile's web-wrap shows once it sticks
+  $('#work-grid').innerHTML = sorted.map((p, i) => `<button type="button" class="tile" data-open="${p.id}" data-i="${i}" data-cat="${esc(p.category)}" style="--c:${p.color}" aria-label="${esc(p.name)}: open case study">
+      <span class="tile-art">${p.image ? `<img src="${p.image}" alt="" loading="lazy">` : ''}<span class="tile-name">${esc(p.name)}</span><span class="tile-cat">${esc(p.category)}</span>${p.isNew ? '<span class="burst tile-new">NEW!</span>' : ''}</span>
+      <svg class="tile-wrap" viewBox="0 0 200 140" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 18 46-8M-8 44 70-10M150-8 206 30M128-10 208 56M-6 120 40 148M-8 96 66 150M156 150 206 108M134 152 208 86M20 0Q60 70 0 120M180 0Q140 70 200 120"/></svg>
+    </button>`).join('');
+  CATCH.data = sorted;
   $('#work-count').textContent = `(${projects.length})`;
   $('#filters').innerHTML = categories.map((c, i) => `<button class="filter" role="tab" aria-selected="${i === 0}" data-f="${esc(c)}">${esc(c)}<small>${c === 'All' ? projects.length : projects.filter(p => p.category === c).length}</small></button>`).join('');
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('.filter'); if (!b) return;
     $$('.filter').forEach(x => x.setAttribute('aria-selected', x === b));
-    const f = b.dataset.f;
-    $$('.hang').forEach(h => h.classList.toggle('hide', !(f === 'All' || h.dataset.cat === f)));
-    $$('.hang:not(.hide) .card').forEach(c => c.classList.add('in'));
-    layoutWeb(); // rebuild the strand for the cards that are left, then go back to the start of the web
-    const w = $('#work'); if (!flatWeb && scrollY > docTop(w) + 40) scrollTo(0, docTop(w) + 2);
+    const f = b.dataset.f; // highlight: matching projects glow, the rest fade back into the web
+    $$('.tile').forEach(t => t.classList.toggle('dim', !(f === 'All' || t.dataset.cat === f)));
   });
 }
 function screenView(p) {
@@ -229,7 +230,7 @@ function onScroll() {
   }
   // timeline: thread fills and the spider drops with scroll
   M.tl.el.style.setProperty('--p', Math.min(1, Math.max(0, (vh * 0.7 - (M.tl.top - y)) / M.tl.h)).toFixed(3));
-  updateWeb(y); // projects on the web strand
+  updateCatch(y); // projects flying in and sticking on the web
   // screens: pinned horizontal 3D carousel on desktop; on phones it is a native swipe row (CSS)
   if (!compact) {
     const S = M.scr, top = S.top - y, sp = Math.min(1, Math.max(0, -top / (S.h - vh))), shift = sp * S.dist;
@@ -253,89 +254,130 @@ function liveScreen(screens, idx) {
   });
 }
 
-/* ---------------------------------------------------------------- WORK: projects hanging on a web strand
-   Desktop: the section pins, the strand slides sideways with scroll, cards ahead drop down on their threads,
-   cards behind get reeled back up, and every card swings like a pendulum with your scroll speed.
-   Phones / reduced motion: a vertical web, cards swing in one by one (CSS). */
-const flatWeb = compact || reduced;
+/* ---------------------------------------------------------------- WORK: projects caught on a 3D spider web
+   The section pins. As you scroll, each project is thrown in from the distance, spins through the air,
+   hits the web at its own spot and STAYS there, wrapped in silk. The 3D camera follows each catch
+   (pan + zoom + tilt) and the detail panel shows that project. At the end the camera pulls back to show
+   the whole web full of projects; then any tile can be hovered / tapped.
+   Reduced motion: everything is already caught and the web is shown whole (no pin). */
+const flatWeb = reduced;
 document.body.classList.toggle('webflat', flatWeb);
-const WEB = { hangs: [], dist: 0, shift: 0, active: -1, running: false, trackTop: 10 };
+const WEB_W = 2400, WEB_H = 1600, SPOKES = 28;
+const CATCH = { data: [], tiles: [], N: 0, landed: 0, active: -2, running: false, cur: { x: 0, y: 0, z: 0.6, rx: 0, ry: 0 }, goal: { x: 0, y: 0, z: 0.6, rx: 0, ry: 0 }, p: 0 };
 let scrollVel = 0;
-const strandY = x => 26 + 44 * Math.sin(Math.PI * (((x % 780) + 780) % 780) / 780); // sagging catenary-ish segments
-function webCorner(id, flip) {
-  let d = ''; const S = 14;
-  for (let s = 0; s <= S; s++) { const a = s / S * Math.PI / 2; d += `M0 0L${(Math.cos(a) * 300).toFixed(1)} ${(Math.sin(a) * 300).toFixed(1)}`; }
-  for (let r = 30; r < 300; r += 26) for (let s = 0; s <= S; s++) { const a = s / S * Math.PI / 2, m = (s - 0.5) / S * Math.PI / 2; d += s ? `Q${(Math.cos(m) * r * .9).toFixed(1)} ${(Math.sin(m) * r * .9).toFixed(1)} ${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}` : `M${r} 0`; }
-  $(id).innerHTML = `<path d="${d}"${flip ? ' transform="rotate(180 150 150)"' : ''}/>`;
+const rnd = (i, k = 1) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+const ease = t => 1 - Math.pow(1 - t, 3);
+const backOut = t => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+function buildBigWeb() {
+  const svg = $('#big-web'); svg.setAttribute('viewBox', `${-WEB_W / 2} ${-WEB_H / 2} ${WEB_W} ${WEB_H}`);
+  const rx = CATCH.rx ?? 1, ry = CATCH.ry ?? 0.66, R = WEB_W / 2 - 20, ang = Array.from({ length: SPOKES }, (_, s) => s / SPOKES * Math.PI * 2 + (rnd(s, 3) - 0.5) * 0.08);
+  let spokes = '', spiral = '';
+  for (const a of ang) spokes += `M0 0L${(Math.cos(a) * R * rx).toFixed(0)} ${(Math.sin(a) * R * ry).toFixed(0)}`;
+  for (let r = 70; r < R; r += 46 + r * 0.035) {                      // capture spiral, sagging between spokes
+    for (let s = 0; s <= SPOKES; s++) {
+      const a0 = ang[s % SPOKES] + (s === SPOKES ? Math.PI * 2 : 0), a1 = ang[(s + 1) % SPOKES] + (s + 1 >= SPOKES ? Math.PI * 2 : 0);
+      if (s === SPOKES) break;
+      const m = (a0 + a1) / 2, rr = r * (1 + (rnd(s, r) - 0.5) * 0.04);
+      spiral += `${s === 0 ? 'M' : 'L'}${(Math.cos(a0) * rr * rx).toFixed(0)} ${(Math.sin(a0) * rr * ry).toFixed(0)}Q${(Math.cos(m) * rr * 0.9 * rx).toFixed(0)} ${(Math.sin(m) * rr * 0.9 * ry).toFixed(0)} ${(Math.cos(a1) * rr * rx).toFixed(0)} ${(Math.sin(a1) * rr * ry).toFixed(0)}`;
+    }
+  }
+  svg.innerHTML = `<path class="bw-glow" d="${spokes}${spiral}"/><path class="bw-spokes" d="${spokes}"/><path class="bw-spiral" d="${spiral}"/><circle class="bw-hub" r="30"/>`;
+  CATCH.ang = ang; CATCH.ry = ry;
 }
-function layoutWeb() {
-  const sec = $('#work'), track = $('#work-grid'), hangs = $$('.hang:not(.hide)');
-  $('#work-total').textContent = String(hangs.length).padStart(2, '0');
-  if (flatWeb) { M = null; return; }
-  const vh = innerHeight, short = vh < 820;
-  hangs.forEach((h, i) => { h.style.setProperty('--sy', '30px'); h.style.setProperty('--len', '60px'); });
-  // shrink the hanging cards so the deepest one still fits above the progress bar on this screen
-  track.style.setProperty('--fit', 1);
-  const stageH = $('.web-stage').clientHeight, cardH = Math.max(...hangs.map(h => $('.hang-card', h).offsetHeight));
-  const need = WEB.trackTop + 70 + (short ? 86 : 152) + cardH + 70;
-  const fit = Math.max(0.55, Math.min(1, stageH / need));
-  track.style.setProperty('--fit', fit.toFixed(3));
-  const width = track.scrollWidth;
-  WEB.hangs = hangs.map((h, i) => {
-    const cx = h.offsetLeft + h.offsetWidth / 2, sy = strandY(cx);
-    const len = (short ? 34 : 60) + (i % 2 ? (short ? 34 : 74) : 0) + (i % 3 === 0 ? 18 : 0);
-    h.style.setProperty('--sy', `${sy.toFixed(1)}px`); h.style.setProperty('--len', `${len}px`);
-    return { el: h, card: $('.hang-card', h), thread: $('.thread', h), cx, len, a: (i % 2 ? 6 : -6), w: 0, target: 0, c: 0, drop: -1 };
+function layoutCatch() {
+  const tiles = $$('.tile'), N = tiles.length; CATCH.N = N;
+  $('#work-total').textContent = String(N).padStart(2, '0');
+  // web shape follows the screen: wide on desktop, tall on phones (so the full-web view stays readable)
+  const st = $('#web-stage'), portrait = st.clientWidth / Math.max(1, st.clientHeight) < 0.95;
+  CATCH.rx = portrait ? 0.5 : 1; CATCH.ry = portrait ? 1.02 : 0.66;
+  $('#web-plane').classList.toggle('tall', portrait);
+  buildBigWeb();
+  // scatter the landing spots over the web (golden-angle spiral), each snapped onto the nearest spoke
+  CATCH.tiles = tiles.map((el, i) => {
+    const golden = i * 2.39996 + 0.6, r = 300 + Math.sqrt((i + 0.5) / N) * 760;
+    const a = CATCH.ang?.reduce((best, s) => Math.abs(Math.atan2(Math.sin(s - golden), Math.cos(s - golden))) < Math.abs(Math.atan2(Math.sin(best - golden), Math.cos(best - golden))) ? s : best, CATCH.ang[0]) ?? golden;
+    const x = Math.cos(a) * r * CATCH.rx, y = Math.sin(a) * r * CATCH.ry, rot = (rnd(i, 5) - 0.5) * 24, z = Math.round(rnd(i, 7) * 50);
+    // thrown in from in front of the web, but always well inside the camera's perspective distance (1300px)
+    const side = x >= 0 ? 1 : -1, from = { x: side * (380 + rnd(i, 9) * 380), y: -380 - rnd(i, 11) * 380, z: 620, spin: (rnd(i, 13) > 0.5 ? 1 : -1) * (300 + rnd(i, 17) * 300) };
+    el.style.left = `${WEB_W / 2 + x}px`; el.style.top = `${WEB_H / 2 + y}px`;
+    return { el, i, x, y, rot, z, from, t: -1, stuck: false };
   });
-  const svg = $('#strand'); svg.setAttribute('width', width); svg.setAttribute('height', 120); svg.setAttribute('viewBox', `0 0 ${width} 120`);
-  let d = `M0 ${strandY(0).toFixed(1)}`; for (let x = 24; x <= width + 24; x += 24) d += `L${x} ${strandY(x).toFixed(1)}`;
-  $$('path', svg).forEach(p => p.setAttribute('d', d));
-  WEB.dist = Math.max(0, width - innerWidth);
-  sec.style.height = `${Math.round(vh * 1.15 + WEB.dist)}px`;
+  // the area the tiles actually cover on the web (used to frame the final overview)
+  const xs = CATCH.tiles.map(t => Math.abs(t.x)), ys = CATCH.tiles.map(t => t.y);
+  const ts = portrait ? 1.7 : 1.5; // tiles grow in the overview (more on phones)
+  CATCH.ext = { w: Math.max(...xs) * 2 + 220 * ts, top: Math.min(...ys) - 85 * ts, bottom: Math.max(...ys) + 85 * ts };
+  const sec = $('#work');
+  sec.style.height = flatWeb ? '' : `${Math.round(innerHeight * (1.6 + N * 0.42))}px`;
+  if (flatWeb) CATCH.tiles.forEach(t => { setTile(t, 1); });
   M = null; requestScroll(); scene3d?.relayout?.();
 }
-function updateWeb(y) {
-  if (flatWeb || !M?.work || !WEB.hangs.length) return;
-  const W = M.work, vh = M.vh, vw = M.vw, run = W.h - vh, top = W.top - y;
-  if (top > vh || top + W.h < 0) return;
-  const p = Math.min(1, Math.max(0, -top / Math.max(1, run)));
-  WEB.shift = p * WEB.dist;
-  $('#work-grid').style.transform = `translate3d(${(-WEB.shift).toFixed(1)}px,0,0)`;
-  $('.work-progress i').style.transform = `scaleX(${p.toFixed(3)})`;
-  // spider crawls along the strand at the centre of the screen
-  const sx = WEB.shift + vw / 2;
-  $('.strand-spider').style.transform = `translate3d(0,${(WEB.trackTop + strandY(sx) - 2).toFixed(1)}px,0) rotate(${(Math.cos(Math.PI * (((sx % 780) + 780) % 780) / 780) * -18).toFixed(1)}deg)`;
-  let best = 0, bestD = 9;
-  WEB.hangs.forEach((h, i) => {
-    const c = (h.cx - WEB.shift - vw / 2) / vw; h.c = c;
-    if (Math.abs(c) < bestD) { bestD = Math.abs(c); best = i; }
-    // beyond the middle area the card is reeled up its thread toward the strand
-    const drop = Math.min(1, Math.max(0, (Math.abs(c) - 0.4) / 0.2));
-    if (Math.abs(drop - h.drop) > 0.002) {
-      h.drop = drop;
-      h.card.style.transform = `translate3d(0,${(-drop * (h.len + 40)).toFixed(1)}px,0) scale(${(1 - drop * 0.55).toFixed(3)})`;
-      h.card.style.opacity = (1 - drop).toFixed(2);
-      h.thread.style.transform = `scaleY(${Math.max(0.05, 1 - drop).toFixed(3)})`;
-    }
-    h.target = c * -7; // lean toward the centre
-  });
-  if (best !== WEB.active) { WEB.active = best; $('#work-now').textContent = String(best + 1).padStart(2, '0'); }
-  startSwing();
+function setTile(t, k) {
+  if (Math.abs(k - t.t) < 0.001) return; t.t = k;
+  const el = t.el;
+  if (k <= 0) { el.style.opacity = 0; el.style.transform = 'translate(-50%,-50%) scale(.2)'; if (t.stuck) { t.stuck = false; el.classList.remove('stuck'); } return; }
+  const f = t.from, e = ease(Math.min(1, k)), b = backOut(Math.min(1, k)), inv = 1 - e;
+  const spin = f.spin * inv, sc = 1 + inv * 0.6 + (b - e) * 0.25;           // overshoot squash on impact
+  el.style.opacity = Math.min(1, k * 3).toFixed(2);
+  el.style.transform = `translate(-50%,-50%) translate3d(${(f.x * inv).toFixed(1)}px,${(f.y * inv).toFixed(1)}px,${(t.z + f.z * inv).toFixed(1)}px) rotateY(${(inv * 70).toFixed(1)}deg) rotate(${(t.rot + spin).toFixed(1)}deg) scale(${sc.toFixed(3)}) scale(var(--ts,1))`;
+  const stuck = k >= 1;
+  if (stuck !== t.stuck) {
+    t.stuck = stuck; el.classList.toggle('stuck', stuck);
+    if (stuck && !reduced) { const inner = $('#web-inner'); inner.classList.remove('wobble'); void inner.offsetWidth; inner.classList.add('wobble'); }
+  }
 }
-// damped pendulum per card; scroll speed kicks it, then it settles by itself
-function startSwing() {
-  if (WEB.running || flatWeb) return; WEB.running = true; let last = performance.now();
+function showDetail(i) {
+  if (i === CATCH.active) return; CATCH.active = i;
+  const box = $('#catch-detail');
+  if (i < 0) { box.innerHTML = i === -1 ? `<p class="caption">All caught</p><h3>${CATCH.N} projects on the web</h3><p>Hover a project to read about it, or tap one for the full case study.</p>` : ''; box.classList.toggle('show', i === -1); return; }
+  const p = CATCH.data[i]; if (!p) return;
+  box.style.setProperty('--c', p.color);
+  box.innerHTML = `<p class="caption">${esc(p.category)} · ${esc(p.year)}</p><h3>${esc(p.name)}</h3><p class="cd-tag">${esc(p.tagline)}</p><p>${esc(p.summary)}</p>
+    <div class="chips">${p.stack.slice(0, 4).map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>
+    <div class="btn-row"><button class="btn btn-red btn-sm" data-open="${p.id}">Case study →</button>${p.url ? `<a class="btn btn-ghost btn-sm" href="${p.url}" target="_blank" rel="noopener">Live ↗</a>` : ''}${p.source ? `<a class="btn btn-ghost btn-sm" href="${p.source}" target="_blank" rel="noopener">Code</a>` : ''}</div>`;
+  box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+}
+function updateCatch(y) {
+  if (!M?.work || !CATCH.tiles.length) return;
+  const W = M.work, vh = M.vh, vw = M.vw, top = W.top - y;
+  if (!flatWeb && (top > vh || top + W.h < 0)) return;
+  const N = CATCH.N, p = flatWeb ? 1 : Math.min(1, Math.max(0, -top / Math.max(1, W.h - vh)));
+  CATCH.p = p;
+  const flow = p * (N + 2.2) - 0.4;                                         // each tile gets ~one "slot" of scroll to fly in
+  let landed = 0, focus = -1;
+  CATCH.tiles.forEach(t => { const k = Math.min(1, Math.max(0, flow - t.i)); setTile(t, flatWeb ? 1 : k); if (t.t >= 1) landed++; if (k > 0 && k < 1.0001) focus = t.i; });
+  if (landed !== CATCH.landed) { CATCH.landed = landed; $('#work-now').textContent = String(landed).padStart(2, '0'); }
+  $('#catch-hint').classList.toggle('gone', landed > 0);
+  // camera: follow the tile being caught, then pull back to show the whole web
+  const overview = flatWeb || flow > N + 0.6 || focus < 0;
+  const small = vw < 820, stage = $('#web-stage'), sw = stage.clientWidth, sh = stage.clientHeight, E = CATCH.ext;
+  const fitAll = Math.min(sw * 0.94 / E.w, sh * 0.9 / (E.bottom - E.top));
+  const isOverview = (overview && landed === N) || flatWeb;
+  $('#web-plane').classList.toggle('overview', isOverview);
+  if (isOverview) { CATCH.goal = { x: 0, y: (E.top + E.bottom) / 2, z: fitAll, rx: 3, ry: 0 }; showDetail(hoverIdx >= 0 ? hoverIdx : -2); }
+  else if (focus >= 0) {
+    const t = CATCH.tiles[focus], z = small ? 0.95 : Math.min(1.25, Math.max(0.75, vw / 1500));
+    CATCH.goal = { x: t.x * 0.9, y: t.y * 0.9, z, rx: 10 - t.y / WEB_H * 22, ry: t.x / WEB_W * 26 };
+    showDetail(focus);
+  } else { CATCH.goal = { x: 0, y: 0, z: fitAll * 1.6, rx: 14, ry: 0 }; showDetail(-2); }
+  startCatchLoop();
+}
+let hoverIdx = -1;
+function startCatchLoop() {
+  if (CATCH.running) return; CATCH.running = true; let last = performance.now();
   (function tick(now) {
-    const dt = Math.min(0.033, (now - last) / 1000); last = now; let busy = Math.abs(scrollVel) > 0.003;
-    for (const h of WEB.hangs) {
-      if (Math.abs(h.c) > 0.75) continue;
-      const target = h.target - scrollVel * 26;
-      h.w += (-55 * (h.a - target) - 4.2 * h.w) * dt; h.a += h.w * dt;
-      if (Math.abs(h.w) > 0.02 || Math.abs(h.a - target) > 0.02) busy = true;
-      h.el.style.transform = `rotate(${h.a.toFixed(2)}deg)`;
-    }
-    if (busy) requestAnimationFrame(tick); else WEB.running = false;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const c = CATCH.cur, g = CATCH.goal, k = reduced ? 1 : Math.min(1, dt * 3.2);
+    let busy = false;
+    for (const key of ['x', 'y', 'z', 'rx', 'ry']) { const d = g[key] - c[key]; c[key] += d * k; if (Math.abs(d) > (key === 'z' ? 0.0008 : 0.05)) busy = true; }
+    const sway = scrollVel * 6;
+    $('#web-plane').style.transform = `scale(${c.z.toFixed(4)}) rotateX(${(c.rx + sway).toFixed(2)}deg) rotateY(${c.ry.toFixed(2)}deg) translate3d(${(-c.x).toFixed(1)}px,${(-c.y).toFixed(1)}px,0)`;
+    if (busy || Math.abs(scrollVel) > 0.003) requestAnimationFrame(tick); else CATCH.running = false;
   })(last);
+}
+function catchHover() {
+  const layer = $('#work-grid');
+  layer.addEventListener('pointerover', e => { const t = e.target.closest('.tile.stuck'); if (!t || CATCH.landed < CATCH.N) return; hoverIdx = +t.dataset.i; showDetail(hoverIdx); });
+  layer.addEventListener('pointerleave', () => { hoverIdx = -1; if (CATCH.landed === CATCH.N) showDetail(-1); });
 }
 
 /* ---------------------------------------------------------------- scroll velocity + per-section parallax + comic SFX */
@@ -452,9 +494,8 @@ renderStats(); renderSkills(); renderTimeline(); renderWork(); renderScreens(); 
 customSelects(); splitHeadings(); buildDots(); observeReveals(); interactions(); contact(); menu(); enterCity(); scrollFX();
 $$('.skill, .stat, .tl-item, .faq details, .clink, .play-feats li, .checks li').forEach((el, i, all) => el.style.setProperty('--k', [...el.parentElement.children].indexOf(el))); // stagger index
 addEventListener('scroll', requestScroll, { passive: true });
-webCorner('#wc-l', false); webCorner('#wc-r', true); layoutWeb();
-let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { layoutWeb(); M = null; requestScroll(); scene3d?.relayout(); }, 150); });
-addEventListener('load', () => { layoutWeb(); M = null; requestScroll(); scene3d?.relayout(); });
-document.fonts?.ready.then(() => { layoutWeb(); M = null; requestScroll(); });
+layoutCatch(); catchHover();
+let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { layoutCatch(); M = null; requestScroll(); scene3d?.relayout(); }, 150); });
+addEventListener('load', () => { M = null; requestScroll(); scene3d?.relayout(); });
 onScroll();
 intro();
