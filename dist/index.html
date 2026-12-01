@@ -129,15 +129,28 @@
 </section>
 
 <!-- ============ WORK ============ -->
-<section id="work" class="sec sec-full" data-label="Work">
-  <div class="wrap">
-    <div class="sec-head reveal" data-r="up">
-      <p class="caption">04 · Case files</p>
-      <h2 class="h2 split">Selected work <span class="count" id="work-count"></span></h2>
-      <p class="sub">Six new projects from my GitHub this year are marked <span class="burst burst-sm">NEW</span></p>
+<section id="work" class="sec sec-work" data-label="Work">
+  <div class="work-pin">
+    <div class="wrap work-head">
+      <div class="sec-head reveal" data-r="up">
+        <p class="caption">04 · Case files</p>
+        <h2 class="h2 split">Selected work <span class="count" id="work-count"></span></h2>
+        <p class="sub">Scroll to swing along the web. New this year: <span class="burst burst-sm">NEW</span></p>
+      </div>
+      <div class="work-tools reveal" data-r="up">
+        <div class="filters" role="tablist" aria-label="Filter projects" id="filters"></div>
+        <p class="work-counter" aria-live="polite"><b id="work-now">01</b> / <span id="work-total">21</span></p>
+      </div>
     </div>
-    <div class="filters reveal" data-r="up" role="tablist" aria-label="Filter projects" id="filters"></div>
-    <div class="work-grid" id="work-grid"></div>
+    <div class="web-stage">
+      <svg class="web-corner wc-l" viewBox="0 0 300 300" aria-hidden="true"><g id="wc-l"></g></svg>
+      <svg class="web-corner wc-r" viewBox="0 0 300 300" aria-hidden="true"><g id="wc-r"></g></svg>
+      <div class="work-track" id="work-grid">
+        <svg class="strand" id="strand" aria-hidden="true"><path class="strand-glow"/><path class="strand-line"/></svg>
+      </div>
+      <svg class="strand-spider" viewBox="-14 -16 28 32" aria-hidden="true"><path d="M0-14V-40"/><ellipse cx="0" cy="-4" rx="3.6" ry="4"/><ellipse cx="0" cy="6" rx="5.2" ry="6.8"/><path d="M-3-5-11-12M3-5 11-12M-3-3-12-3M3-3 12-3M-3 0-11 8M3 0 11 8M-3 2-9 14M3 2 9 14"/></svg>
+      <div class="work-progress" aria-hidden="true"><i></i></div>
+    </div>
   </div>
 </section>
 

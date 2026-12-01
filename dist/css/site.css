@@ -395,8 +395,60 @@ main{position:relative;z-index:2}
 .speech{translate:0 calc(var(--sp,0) * -220px)}
 .marquee-track{translate:calc(var(--sp,0) * -420px) 0}
 .paper{translate:0 calc(var(--sp,0) * -90px);rotate:calc(var(--sp,0) * 8deg)}
-.work-grid{perspective:1400px}
-.card{rotate:x calc(var(--cy,0) * 16deg);transform-origin:50% 100%}
+/* ---------- WORK: projects hanging on a web strand */
+.sec-work{display:block;padding:0;min-height:0}
+.work-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding-top:92px}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 30px;flex-wrap:wrap;position:relative;z-index:3}
+.work-head .sec-head{margin:0;max-width:640px}
+.work-head .h2{font-size:clamp(40px,4.6vw,66px);margin-bottom:6px}
+.work-head .sub{font-size:15px}
+.work-tools{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.work-tools .filters{margin:0;justify-content:flex-end;gap:8px}
+body:not(.webflat) .work-tools .filter{font-size:13px;padding:6px 10px}
+.work-counter{font:800 34px/1 var(--display);letter-spacing:.04em;color:var(--muted)}
+.work-counter b{color:#fff;font-size:1.3em;text-shadow:var(--print)}
+.web-stage{position:relative;flex:1;margin-top:8px}
+.web-corner{position:absolute;width:300px;height:300px;fill:none;stroke:rgba(255,255,255,.22);stroke-width:1;pointer-events:none}
+.wc-l{left:0;top:-40px}.wc-r{right:0;bottom:0}
+.work-track{position:absolute;left:0;top:10px;display:flex;align-items:flex-start;gap:46px;padding:0 50vw 0 max(40px,8vw);will-change:transform}
+.strand{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.strand-line{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.strand-glow{fill:none;stroke:rgba(255,75,86,.28);stroke-width:9;stroke-linecap:round}
+.hang{flex:none;width:calc(330px * var(--fit,1));position:relative;padding-top:calc(var(--sy,30px) + var(--len,60px));transform-origin:50% var(--sy,30px);will-change:transform}
+.hang.hide{display:none}
+.knot{position:absolute;left:50%;top:var(--sy,30px);z-index:2;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,transparent 3.5px),repeating-conic-gradient(rgba(255,255,255,.9) 0 5deg,transparent 5deg 45deg);mask:radial-gradient(circle,#000 55%,transparent 72%)}
+.thread{position:absolute;left:50%;top:var(--sy,30px);width:2px;height:var(--len,60px);margin-left:-1px;background:linear-gradient(#fff,#dfe5ff);box-shadow:0 0 6px rgba(255,255,255,.55);transform-origin:top;will-change:transform}
+.hang-card{width:330px;margin-left:calc(50% - 165px);scale:var(--fit,1);transform-origin:50% 0;will-change:transform,opacity}
+.hang-card::before{content:'';position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;background:#fff;border:2px solid #000;border-radius:50%;z-index:4}
+.sec-work .card{width:100%}
+.sec-work .card-art,.sec-work .card.feat .card-art{aspect-ratio:16/8.5}
+.sec-work .art-title{font-size:44px}
+.sec-work .card-body{padding:14px 14px 14px;gap:6px}
+.sec-work .card-body h3{font-size:26px}
+.sec-work .card-body p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sec-work .chips .chip:nth-child(n+4){display:none}
+.sec-work .card-actions{padding-top:6px}
+body:not(.webflat) .sec-work .card.reveal-card{opacity:1;transform:none}
+.strand-spider{position:absolute;left:50%;top:0;z-index:4;width:30px;height:34px;margin-left:-15px;fill:#000;stroke:#fff;stroke-width:1.3;overflow:visible;pointer-events:none;will-change:transform}
+.strand-spider ellipse:last-of-type{fill:var(--red)}
+.work-progress{position:absolute;left:max(40px,8vw);right:max(40px,8vw);bottom:22px;height:8px;background:#000;border:2px solid #fff;z-index:3}
+.work-progress i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red) 0 12px,var(--blue) 12px 24px);transform-origin:0 50%;transform:scaleX(0)}
+/* phones & reduced motion: a vertical web, cards swing in one after another */
+.webflat .sec-work{padding:0;min-height:0;height:auto !important}
+.webflat .work-pin{position:static;height:auto;overflow:visible;padding:96px 0 40px}
+.webflat .work-tools{align-items:stretch;width:100%}.webflat .work-counter,.webflat .strand,.webflat .strand-spider,.webflat .work-progress,.webflat .web-corner{display:none}
+.webflat .web-stage{margin-top:22px}
+.webflat .work-track{position:relative;flex-direction:column;align-items:stretch;gap:30px;padding:0 16px 0 40px;transform:none !important;width:auto}
+.webflat .work-track::before{content:'';position:absolute;left:18px;top:-10px;bottom:0;width:2px;background:linear-gradient(#fff,rgba(255,255,255,.2));box-shadow:0 0 6px rgba(255,255,255,.5)}
+.webflat .hang{width:auto;padding-top:0;transform:none !important}
+.webflat .knot{left:-22px;top:34px;margin:-12px 0 0 -12px}
+.webflat .thread{left:-22px;top:34px;width:24px;height:2px;margin:0;transform:none !important}
+.webflat .hang-card{transform:none !important;opacity:1 !important;width:auto;margin-left:0;scale:none}
+.webflat .hang{width:auto}
+.webflat .hang-card::before{left:-2px;top:28px}
+.webflat .sec-work .card.reveal-card{opacity:0;transform:rotate(-16deg) translateX(-30px);transform-origin:0 34px}
+.webflat .sec-work .card.reveal-card.in{opacity:1;transform:none;animation:swingIn 1.1s ease-out both}
+@keyframes swingIn{0%{transform:rotate(-16deg) translateX(-30px);opacity:0}35%{transform:rotate(7deg);opacity:1}60%{transform:rotate(-3.5deg)}80%{transform:rotate(1.4deg)}100%{transform:none}}
 /* staggered children once their panel lands */
 .panel .skill{opacity:0;transform:perspective(700px) rotateY(-85deg);transform-origin:left center;transition:opacity .4s,transform .7s var(--spring);transition-delay:calc(var(--k,0) * 80ms + .35s)}
 .panel.in .skill{opacity:1;transform:none}

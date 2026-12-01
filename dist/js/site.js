@@ -32,18 +32,18 @@ function cardHTML(p, i) {
 }
 function renderWork() {
   const sorted = [...projects].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-  $('#work-grid').innerHTML = sorted.map(cardHTML).join('');
+  // each card hangs on its own thread: knot on the strand, a thread, then the card (pivot = the knot)
+  $('#work-grid').insertAdjacentHTML('beforeend', sorted.map((p, i) => `<div class="hang" data-cat="${esc(p.category)}"><span class="knot"></span><i class="thread"></i><div class="hang-card">${cardHTML(p, i)}</div></div>`).join(''));
   $('#work-count').textContent = `(${projects.length})`;
   $('#filters').innerHTML = categories.map((c, i) => `<button class="filter" role="tab" aria-selected="${i === 0}" data-f="${esc(c)}">${esc(c)}<small>${c === 'All' ? projects.length : projects.filter(p => p.category === c).length}</small></button>`).join('');
   $('#filters').addEventListener('click', e => {
     const b = e.target.closest('.filter'); if (!b) return;
     $$('.filter').forEach(x => x.setAttribute('aria-selected', x === b));
     const f = b.dataset.f;
-    $$('.card').forEach((c, i) => {
-      const show = f === 'All' || c.dataset.cat === f;
-      c.classList.toggle('hide', !show);
-      if (show) { c.classList.remove('in'); c.style.setProperty('--d', `${(i % 4) * 0.06}s`); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); }
-    });
+    $$('.hang').forEach(h => h.classList.toggle('hide', !(f === 'All' || h.dataset.cat === f)));
+    $$('.hang:not(.hide) .card').forEach(c => c.classList.add('in'));
+    layoutWeb(); // rebuild the strand for the cards that are left, then go back to the start of the web
+    const w = $('#work'); if (!flatWeb && scrollY > docTop(w) + 40) scrollTo(0, docTop(w) + 2);
   });
 }
 function screenView(p) {
@@ -202,7 +202,7 @@ function measure() {
     max: Math.max(1, document.documentElement.scrollHeight - innerHeight), vh: innerHeight, vw: innerWidth,
     secs: sections.map(s => ({ el: s, top: docTop(s), h: s.offsetHeight, h2: $$('.h2, .mega', s) })),
     tl: { el: $('#timeline'), top: docTop($('#timeline')), h: $('#timeline').offsetHeight },
-    cards: $$('.card:not(.hide)').map(c => ({ el: c, top: docTop(c), h: c.offsetHeight, cy: null })),
+    work: { top: docTop($('#work')), h: $('#work').offsetHeight },
     scr: { sec: $('#screens'), top: docTop($('#screens')), h: $('#screens').offsetHeight, track, dist: track.scrollWidth - innerWidth, items: screens.map(s => ({ el: s, cx: s.offsetLeft + s.offsetWidth / 2 })) },
   };
 }
@@ -229,12 +229,7 @@ function onScroll() {
   }
   // timeline: thread fills and the spider drops with scroll
   M.tl.el.style.setProperty('--p', Math.min(1, Math.max(0, (vh * 0.7 - (M.tl.top - y)) / M.tl.h)).toFixed(3));
-  // project cards tilt back as they rise into view and lean forward as they leave (desktop only)
-  if (!reduced && !compact) for (const c of M.cards) {
-    const top = c.top - y; if (top + c.h < -100 || top > vh + 100) continue;
-    const v = THREE_CLAMP((top + c.h / 2 - vh / 2) / vh).toFixed(2);
-    if (v !== c.cy) { c.cy = v; c.el.style.setProperty('--cy', v); }
-  }
+  updateWeb(y); // projects on the web strand
   // screens: pinned horizontal 3D carousel on desktop; on phones it is a native swipe row (CSS)
   if (!compact) {
     const S = M.scr, top = S.top - y, sp = Math.min(1, Math.max(0, -top / (S.h - vh))), shift = sp * S.dist;
@@ -258,6 +253,91 @@ function liveScreen(screens, idx) {
   });
 }
 
+/* ---------------------------------------------------------------- WORK: projects hanging on a web strand
+   Desktop: the section pins, the strand slides sideways with scroll, cards ahead drop down on their threads,
+   cards behind get reeled back up, and every card swings like a pendulum with your scroll speed.
+   Phones / reduced motion: a vertical web, cards swing in one by one (CSS). */
+const flatWeb = compact || reduced;
+document.body.classList.toggle('webflat', flatWeb);
+const WEB = { hangs: [], dist: 0, shift: 0, active: -1, running: false, trackTop: 10 };
+let scrollVel = 0;
+const strandY = x => 26 + 44 * Math.sin(Math.PI * (((x % 780) + 780) % 780) / 780); // sagging catenary-ish segments
+function webCorner(id, flip) {
+  let d = ''; const S = 14;
+  for (let s = 0; s <= S; s++) { const a = s / S * Math.PI / 2; d += `M0 0L${(Math.cos(a) * 300).toFixed(1)} ${(Math.sin(a) * 300).toFixed(1)}`; }
+  for (let r = 30; r < 300; r += 26) for (let s = 0; s <= S; s++) { const a = s / S * Math.PI / 2, m = (s - 0.5) / S * Math.PI / 2; d += s ? `Q${(Math.cos(m) * r * .9).toFixed(1)} ${(Math.sin(m) * r * .9).toFixed(1)} ${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}` : `M${r} 0`; }
+  $(id).innerHTML = `<path d="${d}"${flip ? ' transform="rotate(180 150 150)"' : ''}/>`;
+}
+function layoutWeb() {
+  const sec = $('#work'), track = $('#work-grid'), hangs = $$('.hang:not(.hide)');
+  $('#work-total').textContent = String(hangs.length).padStart(2, '0');
+  if (flatWeb) { M = null; return; }
+  const vh = innerHeight, short = vh < 820;
+  hangs.forEach((h, i) => { h.style.setProperty('--sy', '30px'); h.style.setProperty('--len', '60px'); });
+  // shrink the hanging cards so the deepest one still fits above the progress bar on this screen
+  track.style.setProperty('--fit', 1);
+  const stageH = $('.web-stage').clientHeight, cardH = Math.max(...hangs.map(h => $('.hang-card', h).offsetHeight));
+  const need = WEB.trackTop + 70 + (short ? 86 : 152) + cardH + 70;
+  const fit = Math.max(0.55, Math.min(1, stageH / need));
+  track.style.setProperty('--fit', fit.toFixed(3));
+  const width = track.scrollWidth;
+  WEB.hangs = hangs.map((h, i) => {
+    const cx = h.offsetLeft + h.offsetWidth / 2, sy = strandY(cx);
+    const len = (short ? 34 : 60) + (i % 2 ? (short ? 34 : 74) : 0) + (i % 3 === 0 ? 18 : 0);
+    h.style.setProperty('--sy', `${sy.toFixed(1)}px`); h.style.setProperty('--len', `${len}px`);
+    return { el: h, card: $('.hang-card', h), thread: $('.thread', h), cx, len, a: (i % 2 ? 6 : -6), w: 0, target: 0, c: 0, drop: -1 };
+  });
+  const svg = $('#strand'); svg.setAttribute('width', width); svg.setAttribute('height', 120); svg.setAttribute('viewBox', `0 0 ${width} 120`);
+  let d = `M0 ${strandY(0).toFixed(1)}`; for (let x = 24; x <= width + 24; x += 24) d += `L${x} ${strandY(x).toFixed(1)}`;
+  $$('path', svg).forEach(p => p.setAttribute('d', d));
+  WEB.dist = Math.max(0, width - innerWidth);
+  sec.style.height = `${Math.round(vh * 1.15 + WEB.dist)}px`;
+  M = null; requestScroll(); scene3d?.relayout?.();
+}
+function updateWeb(y) {
+  if (flatWeb || !M?.work || !WEB.hangs.length) return;
+  const W = M.work, vh = M.vh, vw = M.vw, run = W.h - vh, top = W.top - y;
+  if (top > vh || top + W.h < 0) return;
+  const p = Math.min(1, Math.max(0, -top / Math.max(1, run)));
+  WEB.shift = p * WEB.dist;
+  $('#work-grid').style.transform = `translate3d(${(-WEB.shift).toFixed(1)}px,0,0)`;
+  $('.work-progress i').style.transform = `scaleX(${p.toFixed(3)})`;
+  // spider crawls along the strand at the centre of the screen
+  const sx = WEB.shift + vw / 2;
+  $('.strand-spider').style.transform = `translate3d(0,${(WEB.trackTop + strandY(sx) - 2).toFixed(1)}px,0) rotate(${(Math.cos(Math.PI * (((sx % 780) + 780) % 780) / 780) * -18).toFixed(1)}deg)`;
+  let best = 0, bestD = 9;
+  WEB.hangs.forEach((h, i) => {
+    const c = (h.cx - WEB.shift - vw / 2) / vw; h.c = c;
+    if (Math.abs(c) < bestD) { bestD = Math.abs(c); best = i; }
+    // beyond the middle area the card is reeled up its thread toward the strand
+    const drop = Math.min(1, Math.max(0, (Math.abs(c) - 0.4) / 0.2));
+    if (Math.abs(drop - h.drop) > 0.002) {
+      h.drop = drop;
+      h.card.style.transform = `translate3d(0,${(-drop * (h.len + 40)).toFixed(1)}px,0) scale(${(1 - drop * 0.55).toFixed(3)})`;
+      h.card.style.opacity = (1 - drop).toFixed(2);
+      h.thread.style.transform = `scaleY(${Math.max(0.05, 1 - drop).toFixed(3)})`;
+    }
+    h.target = c * -7; // lean toward the centre
+  });
+  if (best !== WEB.active) { WEB.active = best; $('#work-now').textContent = String(best + 1).padStart(2, '0'); }
+  startSwing();
+}
+// damped pendulum per card; scroll speed kicks it, then it settles by itself
+function startSwing() {
+  if (WEB.running || flatWeb) return; WEB.running = true; let last = performance.now();
+  (function tick(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now; let busy = Math.abs(scrollVel) > 0.003;
+    for (const h of WEB.hangs) {
+      if (Math.abs(h.c) > 0.75) continue;
+      const target = h.target - scrollVel * 26;
+      h.w += (-55 * (h.a - target) - 4.2 * h.w) * dt; h.a += h.w * dt;
+      if (Math.abs(h.w) > 0.02 || Math.abs(h.a - target) > 0.02) busy = true;
+      h.el.style.transform = `rotate(${h.a.toFixed(2)}deg)`;
+    }
+    if (busy) requestAnimationFrame(tick); else WEB.running = false;
+  })(last);
+}
+
 /* ---------------------------------------------------------------- scroll velocity + per-section parallax + comic SFX */
 const SFX = ['THWIP!', 'POW!', 'ZIP!', 'BAM!', 'WHOOSH!', 'THWACK!', 'ZAP!', 'KRAK!', 'SWISH!', 'BOOM!'];
 const seen = new Set();
@@ -272,7 +352,7 @@ function scrollFX() {
     v += (THREE_CLAMP(raw / 2.2) - v) * 0.18; if (Math.abs(v) < 0.003) v = 0;
     const o = reduced ? 0 : Math.min(0.85, Math.abs(v) * 1.4);
     lines.style.opacity = o.toFixed(2);
-    scene3d?.setVelocity?.(v);
+    scene3d?.setVelocity?.(v); scrollVel = v;
     if (!reduced && M) {
       const y = scrollY, now2 = M.secs.filter(s => s.top - y < M.vh && s.top + s.h - y > 0).flatMap(s => s.h2);
       for (const h of skewed) if (!now2.includes(h)) h.style.transform = '';
@@ -291,7 +371,7 @@ function comicSFX(active) {
   const el = document.createElement('span'); el.className = 'sfx-pop'; el.textContent = SFX[seen.size % SFX.length];
   el.style.setProperty('--x', `${(seen.size % 2 ? 62 : 6) + Math.random() * 18}%`); el.style.setProperty('--y', `${10 + Math.random() * 20}%`);
   el.style.setProperty('--r', `${(Math.random() - 0.5) * 30}deg`); el.style.setProperty('--c', seen.size % 3 === 0 ? 'var(--blue)' : 'var(--red)');
-  active.append(el);
+  ($('.work-pin', active) || active).append(el); // pinned sections keep the sticker on screen
 }
 
 /* ---------------------------------------------------------------- contact */
@@ -372,9 +452,9 @@ renderStats(); renderSkills(); renderTimeline(); renderWork(); renderScreens(); 
 customSelects(); splitHeadings(); buildDots(); observeReveals(); interactions(); contact(); menu(); enterCity(); scrollFX();
 $$('.skill, .stat, .tl-item, .faq details, .clink, .play-feats li, .checks li').forEach((el, i, all) => el.style.setProperty('--k', [...el.parentElement.children].indexOf(el))); // stagger index
 addEventListener('scroll', requestScroll, { passive: true });
-let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { M = null; requestScroll(); scene3d?.relayout(); }, 150); });
-addEventListener('load', () => { M = null; requestScroll(); scene3d?.relayout(); });
-document.fonts?.ready.then(() => { M = null; requestScroll(); });
-$('#filters').addEventListener('click', () => setTimeout(() => { M = null; requestScroll(); }, 50));
+webCorner('#wc-l', false); webCorner('#wc-r', true); layoutWeb();
+let resizeT; addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { layoutWeb(); M = null; requestScroll(); scene3d?.relayout(); }, 150); });
+addEventListener('load', () => { layoutWeb(); M = null; requestScroll(); scene3d?.relayout(); });
+document.fonts?.ready.then(() => { layoutWeb(); M = null; requestScroll(); });
 onScroll();
 intro();
