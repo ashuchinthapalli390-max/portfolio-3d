@@ -1,0 +1,27 @@
+{
+  "blender_version": "4.5.3 LTS",
+  "source_sha256": "d4df5428cf0ed9678b6b007ad2b3eccaeae9e015aa1b0db86571d1be027fde99",
+  "clips": {
+    "perch": 2.0,
+    "entry": 4.583333333333333,
+    "idle": 3.0,
+    "run": 1.0,
+    "jump": 1.0,
+    "swing": 3.0,
+    "landing": 0.5833333333333334,
+    "punch": 0.9166666666666666,
+    "kick": 1.0833333333333333,
+    "walk": 1.3333333333333333,
+    "climb": 1.5,
+    "mantle": 0.8333333333333334,
+    "dodge": 0.6666666666666666,
+    "sit": 3.0,
+    "webshot": 0.8333333333333334
+  },
+  "character_bytes": 4719544,
+  "tower_bytes": 620492,
+  "license": "CC BY 4.0, original character by Shitlock_Homeless",
+  "changes": "Fifteen clips; rotation-only local non-root joints, hips-only support-foot correction; smooth gait, stable tether hand, alternating climbing, rotation-only two-bone arm reach, roof mantle, dodge, webshot, sit; preserved source anatomy and separate tower.",
+  "character_sha256": "d0135a044a15d449e5b42ea5a829d5e3438a192b6ec3111016a56718ce6c0473",
+  "validation": "15 animations parsed, non-root translation channels removed, loop quaternion seams zero, 2.4m rest height; fresh CPU Blender pose renders; browser GPU not tested"
+}

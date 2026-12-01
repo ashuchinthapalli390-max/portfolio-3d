@@ -1,0 +1,72 @@
+{
+  "cloudewave.in": {
+    "url": "https://cloudewave.in",
+    "checked_at": "2026-10-19T06:07:09.524095+00:00",
+    "status": 200,
+    "mode": "allowed",
+    "x_frame_options": null,
+    "frame_ancestors": null
+  },
+  "codexa-connect.vercel.app": {
+    "url": "https://codexa-connect.vercel.app",
+    "checked_at": "2026-10-19T06:07:09.524949+00:00",
+    "status": 200,
+    "mode": "allowed",
+    "x_frame_options": null,
+    "frame_ancestors": null
+  },
+  "codxa-agency.online": {
+    "url": "https://codxa-agency.online",
+    "checked_at": "2026-10-19T06:07:09.525419+00:00",
+    "status": 200,
+    "mode": "allowed",
+    "x_frame_options": null,
+    "frame_ancestors": null
+  },
+  "creaxa-pro.vercel.app": {
+    "url": "https://creaxa-pro.vercel.app",
+    "checked_at": "2026-10-19T06:07:09.525847+00:00",
+    "status": 200,
+    "mode": "blocked",
+    "x_frame_options": "SAMEORIGIN",
+    "frame_ancestors": "'self'"
+  },
+  "id.codxa-agency.online": {
+    "url": "https://id.codxa-agency.online",
+    "checked_at": "2026-10-19T06:07:09.526444+00:00",
+    "status": 200,
+    "mode": "allowed",
+    "x_frame_options": null,
+    "frame_ancestors": null
+  },
+  "nec-portal-rosy.vercel.app": {
+    "url": "https://nec-portal-rosy.vercel.app",
+    "checked_at": "2026-10-19T06:07:09.527044+00:00",
+    "status": 200,
+    "mode": "blocked",
+    "x_frame_options": "DENY",
+    "frame_ancestors": null
+  },
+  "nexa-ai.xyz": {
+    "url": "https://nexa-ai.xyz",
+    "checked_at": "2026-10-19T06:07:09.527752+00:00",
+    "mode": "unavailable",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  "nodewave.in": {
+    "url": "https://nodewave.in",
+    "checked_at": "2026-10-19T06:07:09.528404+00:00",
+    "status": 200,
+    "mode": "blocked",
+    "x_frame_options": "DENY",
+    "frame_ancestors": "'none'"
+  },
+  "www.codeaxisapply.xyz": {
+    "url": "https://www.codeaxisapply.xyz",
+    "checked_at": "2026-10-19T06:07:09.530089+00:00",
+    "status": 200,
+    "mode": "allowed",
+    "x_frame_options": null,
+    "frame_ancestors": null
+  }
+}

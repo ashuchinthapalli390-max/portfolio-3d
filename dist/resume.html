@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CH Arshad (Ashu) — Resume</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:800;src:url(assets/fonts/font-2.ttf) format('truetype')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(assets/fonts/font-1.ttf) format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:400;src:url(assets/fonts/font-3.ttf) format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:600;src:url(assets/fonts/font-5.ttf) format('truetype')}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(assets/fonts/font-6.ttf) format('truetype')}
+@page{size:A4;margin:0}
+:root{--red:#d71f2a;--ink:#14161d;--muted:#5b6070;--line:#e3e5ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9ebf1;color:var(--ink);font:400 9.6pt/1.42 'DM Sans',Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:13mm 14mm 11mm;position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.page::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--red) 0 70%,#2f5bff 70%)}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always}.toolbar{display:none}}
+h1{font:800 32pt/0.9 'Barlow Condensed',Impact,sans-serif;letter-spacing:.01em}
+h1 small{font:700 13pt 'Barlow Condensed';color:var(--red);margin-left:6px;letter-spacing:.04em}
+.role{font-weight:700;font-size:10.6pt;margin-top:5px}
+.contact{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;color:var(--muted);font-size:8.8pt}
+.contact a{color:inherit;text-decoration:none}
+.contact b{color:var(--ink);font-weight:600}
+h2{font:800 12.5pt 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);border-bottom:1.5px solid var(--ink);padding-bottom:2px;margin:12px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+h2 span{font:600 8pt 'DM Sans';color:var(--muted);letter-spacing:0;text-transform:none}
+.summary{font-size:9.7pt}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.kpis div{border:1px solid var(--line);border-radius:6px;padding:5px 6px;text-align:center}
+.kpis b{display:block;font:800 17pt/1 'Barlow Condensed';color:var(--red)}
+.kpis span{font-size:7.4pt;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.skills{display:grid;grid-template-columns:92px 1fr;gap:3px 10px;font-size:9pt}
+.skills dt{font-weight:700}
+.job{margin-bottom:8px;break-inside:avoid}
+.job-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.job-h b{font-weight:700;font-size:10pt}
+.job-h em{font-style:normal;color:var(--muted);font-size:8.6pt;white-space:nowrap}
+.org{color:var(--muted);font-weight:600;font-size:8.8pt}
+ul{padding-left:13px;margin-top:3px}
+li{margin:1.5px 0}
+li::marker{color:var(--red)}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}
+.proj div{break-inside:avoid}
+.proj b{font-weight:700}
+.proj .tag{font-size:8pt;color:var(--muted);font-weight:600}
+.proj p{font-size:8.9pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.6pt;color:var(--muted);border-top:1px solid var(--line);padding-top:4px}
+.new{display:inline-block;font:700 6.8pt 'DM Sans';background:#ffd23f;color:#000;padding:0 4px;border-radius:3px;vertical-align:1px;margin-left:3px}
+.toolbar{position:fixed;right:16px;top:16px;display:flex;gap:8px;font:600 13px 'DM Sans',sans-serif}
+.toolbar a,.toolbar button{padding:9px 14px;border-radius:9px;border:0;background:#14161d;color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+.toolbar a.red{background:var(--red)}
+</style>
+</head>
+<body>
+<div class="toolbar"><a href="index.html">← Portfolio</a><button onclick="print()">Print</button><a class="red" href="assets/Ashu-Resume.pdf" download>Download PDF</a></div>
+<script>if (location.search.includes('pdf')) document.querySelector('.toolbar').remove();</script>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <header>
+    <h1>CH ARSHAD <small>“ASHU” · SOUTH DEVELOPER</small></h1>
+    <p class="role">AI Full-Stack &amp; Mobile Developer · Founder &amp; Technical Lead, CodeXa Agency</p>
+    <p class="contact"><span>Karempudi, Andhra Pradesh, India</span><a href="tel:+918897901413"><b>+91 88979 01413</b></a><a href="mailto:ashuchinthapalli3900@gmail.com"><b>ashuchinthapalli3900@gmail.com</b></a><a href="https://github.com/ashuchinthapalli390-max">github.com/ashuchinthapalli390-max</a><a href="https://southdev-max.xyz">southdev-max.xyz</a><span>LinkedIn: south._.dev</span></p>
+  </header>
+
+  <h2>Profile</h2>
+  <p class="summary">Product-minded developer who takes software from idea to production: architecture, UI/UX, backend, AI integration, security and deployment. Founder of <b>CodeXa Agency</b>, where I lead development, review code and mentor developers, and the team lead behind <b>HireLens AI</b>, winner of ByteXL PY-AI-THON. Strongest in TypeScript/Next.js, Python/FastAPI and Flutter, with a cyber-security background from my B.Tech.</p>
+  <div class="kpis"><div><b>35+</b><span>Projects built</span></div><div><b>29</b><span>In production</span></div><div><b>13+</b><span>Clients</span></div><div><b>27+</b><span>Devs mentored</span></div><div><b>1st</b><span>PY-AI-THON</span></div></div>
+
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, Dart, SQL, C/C++, Bash</dd>
+    <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS, shadcn/ui, Framer Motion, Three.js (3D &amp; scroll animation)</dd>
+    <dt>Backend</dt><dd>Node.js, Express, FastAPI, Django, Flask, Spring Boot, REST, WebSockets, webhooks</dd>
+    <dt>AI / ML</dt><dd>OpenAI, Gemini, OpenRouter, LangChain, RAG, NLP (NLTK), Pandas, scikit-learn, PyTorch, computer vision</dd>
+    <dt>Mobile</dt><dd>Flutter, Dart, Android Studio, cross-platform release (Android, iOS, desktop)</dd>
+    <dt>Data &amp; cloud</dt><dd>PostgreSQL, MongoDB, Redis, SQLite, Supabase, Firebase, Docker, Linux VPS, Vercel, Cloudflare, AWS basics</dd>
+    <dt>Security</dt><dd>OWASP Top 10, secure auth &amp; validation, Burp Suite, Wireshark, Nmap, Kali Linux, networking</dd>
+  </dl>
+
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="job-h"><b>Founder &amp; Technical Lead</b><em>2026 — present</em></div>
+    <div class="org">CodeXa Agency · codxa-agency.online · remote</div>
+    <ul>
+      <li>Founded the agency and own technical direction, project planning, code review and deployment for client and in-house products.</li>
+      <li>Shipped <b>PayXa</b> (UPI payment links, QR checkout, merchant notifications, automated reconciliation) and <b>CodeXa Studio IDE</b> (AI development workspace).</li>
+      <li>Built the internal platform: <b>CodeXa Apply</b> (screening rounds, scoring), <b>Connect</b> (QR/links gateway) and <b>ID Photo Portal</b> (invite-based uploads, admin review, ZIP export).</li>
+      <li>Mentored 27+ developers and trainees; guided 6–7 teams through technical events, task allocation and reviews.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-h"><b>Core Developer / Developer</b><em>Ongoing</em></div>
+    <div class="org">NodeWave · CloudeWave (cloud &amp; game-server hosting)</div>
+    <ul>
+      <li>Implemented hosting workflows and platform features for game servers, VPS/dedicated servers, Discord/Telegram bots and Lavalink.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="job-h"><b>Frontend Designer (part-time)</b><em>Dec 2024 — Mar 2025</em></div>
+    <div class="org">Bank of America–related shared project · Hyderabad · 7-member team</div>
+    <ul>
+      <li>Designed and implemented UI, tested interfaces and supported production releases. Project-based shared work, not direct employment.</li>
+    </ul>
+  </div>
+
+  <h2>Education</h2>
+  <div class="job-h"><b>B.Tech, Cyber Security — Narasaraopeta Engineering College (NEC)</b><em>2025 — 2029 (expected)</em></div>
+  <p class="org">CGPA 7.9 · Intermediate, Sri Chaitanya: 91.6% · SSC, St. John’s English School: 90.5%</p>
+
+  <div class="foot"><span>CH Arshad · Resume</span><span>1 / 2</span></div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page">
+  <h2 style="margin-top:0">Selected projects <span>Live links and source on github.com/ashuchinthapalli390-max</span></h2>
+  <div class="proj">
+    <div><b>Nexa AI</b> <span class="tag">· Founder &amp; solo developer · nexa-ai.xyz</span><p>AI-native developer platform for planning, code generation and agent-style workflows. Owned concept, architecture, UI, AI integration and deployment.</p></div>
+    <div><b>PayXa</b><span class="new">NEW</span> <span class="tag">· TypeScript, Next.js, UPI · payxa.in</span><p>UPI payment automation for Indian businesses: payment links, QR checkout, merchant alerts, developer integrations and automatic reconciliation.</p></div>
+    <div><b>CodeXa Studio IDE</b><span class="new">NEW</span> <span class="tag">· TypeScript, React, AI</span><p>Browser-based AI development workspace that keeps files, tools and an assistant side by side.</p></div>
+    <div><b>CreaXa</b> <span class="tag">· Next.js, TypeScript, Supabase, AI APIs</span><p>AI creator marketplace with AI-assisted briefs, explainable matching scores and a submission → revision → approval lifecycle.</p></div>
+    <div><b>HireLens AI — hackathon winner</b> <span class="tag">· Python, Streamlit, NLTK, LLMs</span><p>Led a 5-person team to 1st place at ByteXL PY-AI-THON. Skill matching with KMP, deterministic weighted scoring and LLM explanations for recruiters.</p></div>
+    <div><b>NEC Study</b><span class="new">NEW</span> <span class="tag">· React, Vite, SEO</span><p>Study-material hub for NEC students: unit PDFs, syllabi R16–R26, Ctrl-K search, 3D scroll interactions, generated sitemap and FAQ schema.</p></div>
+    <div><b>SaveXa</b><span class="new">NEW</span> <span class="tag">· FastAPI, SQLite, FFmpeg</span><p>Local-first bulk media downloader: 500+ URLs per batch, bounded worker concurrency, persisted queue and per-job error isolation.</p></div>
+    <div><b>RUDRAX</b> <span class="tag">· TypeScript, Discord.js, MongoDB, Redis</span><p>Discord automation backend with AI chat, music/voice, tickets, transcripts and scheduled jobs.</p></div>
+    <div><b>Food Sentry</b><span class="new">NEW</span> <span class="tag">· Computer vision, AI</span><p>Scans food items, tracks expiry, suggests recipes for expiring ingredients and sends push/email alerts with waste analytics.</p></div>
+    <div><b>NEC Portal &amp; NEC R&amp;D</b> <span class="tag">· React, PostgreSQL, Django</span><p>Institutional portals with roles and permissions, academic and research records, approvals, audit and import/export.</p></div>
+    <div><b>TicketX Pro</b> <span class="tag">· TypeScript, React</span><p>One booking app for flights, buses, hotels, function halls and movies with a motion-rich interface.</p></div>
+    <div><b>3D Portfolio — “Across the Web”</b> <span class="tag">· Three.js, WebGL</span><p>Scroll-driven 3D portfolio and a playable city with web-swinging, drivable vehicles, AI pedestrians and project terminals.</p></div>
+  </div>
+
+  <h2>Leadership &amp; achievements</h2>
+  <ul>
+    <li><b>Winner, ByteXL PY-AI-THON</b>: team lead of Coding Super Kings (HireLens AI).</li>
+    <li><b>Founder, CodeXa Agency</b>: technical direction, mentoring 27+ developers, reviews and deployment coordination.</li>
+    <li><b>Freelance</b>: 13+ clients; 35+ projects including 29 production websites/apps, 7 AI projects and 6+ API integrations.</li>
+    <li><b>Content</b>: YouTube “DarKLeveling”, 2.6K+ subscribers and 134K+ views.</li>
+  </ul>
+
+  <div class="two">
+    <div>
+      <h2>Languages</h2>
+      <p>English (professional) · Urdu (native) · Telugu · Hindi · Malayalam &amp; Tamil (learning)</p>
+    </div>
+    <div>
+      <h2>Availability</h2>
+      <p>Internships, freelance and remote contracts: <b>available</b>. Full-time: not currently available.</p>
+    </div>
+  </div>
+  <h2>Interests</h2>
+  <p>AI agents, ethical hacking, DevOps, game development and 3D web, UI/UX, automation.</p>
+
+  <div class="foot"><span>CH Arshad · ashuchinthapalli3900@gmail.com · +91 88979 01413</span><span>2 / 2</span></div>
+</section>
+</body>
+</html>

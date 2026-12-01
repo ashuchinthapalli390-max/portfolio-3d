@@ -1,0 +1,13 @@
+The Amazing Spider Man 2 Rigged Model
+Author: Shitlock_Homeless (https://sketchfab.com/Shitlock_Homeless)
+Original: https://sketchfab.com/3d-models/the-amazing-spider-man-2-rigged-model-fd9385343d14477a979d0269b3015e1e
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Downloaded through: https://yasso3mk.itch.io/spider-man
+Author, title, source and license are embedded in the original GLB asset.extras metadata.
+Changes in this portfolio: base-color JPEG re-encoding, primary normal map optimized to 1K, runtime scale/position normalization and authored skeletal/finger poses.
+Spider-Man is a Marvel character. This is an unofficial fan-themed personal portfolio.
+
+Cinematic derivative: spider-man-cinematic.glb, created in Blender 4.5.3.
+Nine authored skeletal clips and coordinate normalization. Original character licence remains CC BY 4.0.
+water-tower.glb: original tower geometry created for this portfolio in Blender 4.5.3.
+Editable source: scripts/blender/Ashu_Cinematic_Source.blend.

@@ -1,0 +1,59 @@
+{
+  "assets": [
+    {
+      "name": "Ashu portrait",
+      "file": "ashu-portrait.jpg",
+      "source": "https://raw.githubusercontent.com/ashuchinthapalli390-max/portfolio/main/southdev.jpg"
+    },
+    {
+      "name": "CreaXa product screenshot",
+      "file": "creaxa-home.webp",
+      "source": "https://raw.githubusercontent.com/ashuchinthapalli390-max/CreaXa/main/docs/assets/screenshots/01_homepage_editorial_hero.png"
+    },
+    {
+      "name": "Three.js",
+      "source": "https://threejs.org",
+      "license": "MIT"
+    },
+    {
+      "name": "Google Fonts: Barlow Condensed, DM Sans, Space Mono",
+      "source": "https://fonts.google.com",
+      "license": "SIL Open Font License; licence text bundled"
+    },
+    {
+      "name": "Brick Wall 001 PBR surfaces \u2014 Poly Haven",
+      "source": "https://polyhaven.com/a/brick_wall_001",
+      "license": "CC0"
+    },
+    {
+      "name": "Asphalt 02 PBR surfaces \u2014 Poly Haven",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0"
+    },
+    {
+      "name": "The Amazing Spider Man 2 Rigged Model \u2014 Shitlock_Homeless",
+      "source": "https://sketchfab.com/3d-models/the-amazing-spider-man-2-rigged-model-fd9385343d14477a979d0269b3015e1e",
+      "download_source": "https://yasso3mk.itch.io/spider-man",
+      "license": "Creative Commons Attribution 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Base-color JPEG compression; primary normal map optimized to 1K; runtime scale/position normalization; custom skeletal and finger poses. Original geometry and source attribution preserved."
+    },
+    {
+      "name": "Blender-authored cinematic character and water tower",
+      "file": "models/spider-man-cinematic.glb + models/water-tower.glb",
+      "tool": "Blender 4.5.3 LTS",
+      "license": "Character derivative: CC BY 4.0; tower: original portfolio geometry",
+      "source": "https://sketchfab.com/3d-models/the-amazing-spider-man-2-rigged-model-fd9385343d14477a979d0269b3015e1e"
+    },
+    {
+      "name": "Campaign cast and city landmark",
+      "file": "assets/models/",
+      "license": "Original procedural Blender meshes; fictional character design inspiration belongs to the respective creators."
+    },
+    {
+      "name": "Campaign billboard and rescue reference media",
+      "file": "assets/campaign/",
+      "license": "User-supplied reference media; respective image/film creators retain their rights. See assets/campaign/README.txt."
+    }
+  ]
+}

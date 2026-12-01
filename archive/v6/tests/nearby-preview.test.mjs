@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {JSDOM} from 'jsdom';
+import {NearbyPreview} from '../dist/nearby-preview.js';
+import {projects} from '../dist/data.js';
+import {projectEmbedState} from '../dist/embed-policy.js';
+const dom=new JSDOM('<aside id="browser" hidden></aside>',{url:'https://ashu.example/'});Object.assign(globalThis,{document:dom.window.document,window:dom.window,innerWidth:1280,innerHeight:800});
+const el=document.querySelector('aside');let expanded=null;const preview=new NearbyPreview(el,{onExpand:id=>expanded=id});const point=id=>({id,x:700,y:500,onScreen:true});
+for(const p of projects){preview.update(null);preview.update(point(p.id));assert.equal(el.hidden,false);assert.equal(el.dataset.project,p.id);const iframe=el.querySelector('iframe');if(p.url&&projectEmbedState(p).mode==='allowed'){assert(iframe);assert.equal(iframe.src,new URL(p.url).href);const old=iframe;for(let i=0;i<5;i++)preview.update(point(p.id));assert.equal(el.querySelector('iframe'),old,'Frame must not reload on every render');}else{assert.equal(iframe,null);if(p.url){assert(el.querySelector('.launch-live-site'));assert.equal(el.querySelector('.launch-live-site').href,new URL(p.url).href);}else assert.match(el.textContent,/Live URL not supplied/);}}
+preview.update(null);preview.update(point('nexa-ai'));el.querySelector('[data-preview-project="nexa-ide"]').click();assert.equal(preview.current,'nexa-ide');el.querySelector('[data-preview-expand]').click();assert.equal(expanded,'nexa-ide');el.querySelector('[data-preview-close]').click();assert.equal(el.hidden,true);preview.update(point('nexa-ai'));assert.equal(el.hidden,true,'Dismissing must not reopen immediately');preview.update(null);preview.update(point('nexa-ai'));assert.equal(el.hidden,false);preview.update(null);assert.equal(el.querySelectorAll('iframe').length,0);assert.equal(el.hidden,true);
+console.log('PASS: all 15 nearby projects, real live URLs, honest no-URL previews, stable iframe identity, district tabs, expand, dismissal and iframe cleanup.');dom.window.close();

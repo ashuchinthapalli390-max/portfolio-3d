@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060d">
+<title>Ashu — South Developer · 3D Portfolio</title>
+<meta name="description" content="Ashu (CH Arshad), AI, full-stack and mobile developer and founder of CodeXa Agency. Scroll through a 3D web-verse, explore 21 projects, or enter the city.">
+<meta property="og:title" content="Ashu — South Developer">
+<meta property="og:description" content="AI · Full-stack · Mobile. Swing through my work in 3D.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/models/spider-man-cinematic.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"CH Arshad","alternateName":["Ashu","South Developer"],"jobTitle":"AI, full-stack & mobile developer","sameAs":["https://github.com/ashuchinthapalli390-max"]}</script>
+</head>
+<body class="is-loading">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ INTRO ============ -->
+<div id="intro" class="intro" role="dialog" aria-label="Intro">
+  <div class="intro-center">
+    <p class="intro-kicker caption">South Developer presents</p>
+    <h1 class="intro-title" aria-label="Ashu"><span>A</span><span>S</span><span>H</span><span>U</span></h1>
+    <p class="intro-sub"><span class="type" data-type="AI · FULL-STACK · MOBILE · 3D"></span></p>
+    <div class="intro-bar"><i></i></div>
+    <p class="intro-status">Weaving the web… <b>0%</b></p>
+  </div>
+  <div class="intro-sfx" aria-hidden="true">THWIP!</div>
+  <button class="intro-skip btn btn-ghost btn-sm" type="button">Skip intro <kbd>Enter</kbd></button>
+</div>
+
+<!-- Enter-city transition -->
+<div id="warp" class="warp" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g id="warp-web"></g></svg><p>ENTERING THE CITY</p></div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="halftone" aria-hidden="true"></div>
+<div class="speedlines" aria-hidden="true"></div>
+<div class="scroll-bar" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="15"/><circle r="8"/><path d="M0-19V19M-19 0H19M-13-13 13 13M13-13-13 13"/></svg></div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav">
+  <a href="#home" class="brand" aria-label="Ashu, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path class="b-web" d="M20 2V38M2 20H38M7 7 33 33M33 7 7 33"/><circle class="b-web" cx="20" cy="20" r="7"/><circle class="b-web" cx="20" cy="20" r="14"/><path class="b-eye" d="M9 15c4-1 8 1 9 6-5 1-8-1-9-6Zm22 0c-4-1-8 1-9 6 5 1 8-1 9-6Z"/></svg>
+    <span>ASHU<em>.</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Journey</a><a href="#work">Work</a><a href="#resume">Resume</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-blue btn-sm" href="city.html" data-enter-city>Enter City</a>
+    <a class="btn btn-red btn-sm" href="#contact">Hire me</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" hidden>
+  <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Journey</a><a href="#work">Work</a><a href="#screens">Screens</a><a href="#resume">Resume</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="city.html" data-enter-city class="mm-city">Enter City →</a>
+</div>
+
+<nav class="dots" aria-label="Section progress"></nav>
+
+<main id="main">
+<!-- ============ HOME ============ -->
+<section id="home" class="sec sec-home" data-label="Home">
+  <div class="wrap home-grid">
+    <div class="home-copy">
+      <p class="reveal" data-r="up"><span class="pill"><i></i>Available for freelance &amp; internships</span></p>
+      <h2 class="mega" aria-label="Ashu, South Developer">
+        <span class="mega-line reveal" data-r="slam">ASHU</span>
+        <span class="mega-line outline reveal" data-r="slam" style="--d:.12s">SOUTH DEV</span>
+      </h2>
+      <p class="lead reveal" data-r="up" style="--d:.25s">I build <b>AI products</b>, <b>full-stack platforms</b> and <b>mobile apps</b>, from first sketch to production. Founder of <b>CodeXa Agency</b>. Hackathon winner. 35+ projects shipped.</p>
+      <div class="btn-row reveal" data-r="up" style="--d:.35s">
+        <a class="btn btn-red magnetic" href="#work">View my work <span>→</span></a>
+        <a class="btn btn-blue magnetic" href="city.html" data-enter-city>Enter City <span>↗</span></a>
+        <a class="btn btn-ghost magnetic" href="assets/Ashu-Resume.pdf" download>Resume ↓</a>
+        <a class="btn btn-ghost magnetic" href="#contact">Contact</a>
+      </div>
+      <ul class="home-tags reveal" data-r="up" style="--d:.45s"><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>Flutter</li><li>Three.js</li><li>LLMs</li></ul>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#about"><span>Scroll to swing</span><i></i></a>
+  <div class="speech reveal" data-r="pop" style="--d:.8s">With great code comes great deployment.</div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="sec sec-left" data-label="About">
+  <div class="wrap">
+    <div class="panel reveal" data-r="left">
+      <p class="caption">01 · Behind the mask</p>
+      <h2 class="h2 split">The developer behind the web.</h2>
+      <div class="about-row">
+        <figure class="portrait tilt"><img src="assets/ashu-portrait.jpg" alt="Portrait of Ashu" loading="lazy" width="160" height="200"><figcaption>CH ARSHAD</figcaption></figure>
+        <div>
+          <p>I’m <b>Ashu</b>, a developer from Andhra Pradesh who likes turning ideas into complete products: architecture, UI, backend, AI and deployment.</p>
+          <p>I founded <b>CodeXa Agency</b>, where I lead a team, review code and ship tools like <b>PayXa</b> and <b>CodeXa Studio IDE</b>. I also study Cyber Security at NEC, so I build with security in mind.</p>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="sec sec-left" data-label="Skills">
+  <div class="wrap">
+    <div class="panel reveal" data-r="left">
+      <p class="caption">02 · Powers &amp; gadgets</p>
+      <h2 class="h2 split">My toolkit.</h2>
+      <div class="skill-grid" id="skill-grid"></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="sec sec-left" data-label="Journey">
+  <div class="wrap">
+    <div class="panel reveal" data-r="left">
+      <p class="caption">03 · Origin story</p>
+      <h2 class="h2 split">The journey so far.</h2>
+      <ol class="timeline" id="timeline">
+        <li class="tl-thread" aria-hidden="true"><i></i><svg class="tl-spider" viewBox="-12 -14 24 28"><path d="M0-12V-30"/><ellipse cx="0" cy="-3" rx="3.2" ry="3.6"/><ellipse cx="0" cy="5" rx="4.6" ry="6"/><path d="M-3-4-10-10M3-4 10-10M-3-2-11-2M3-2 11-2M-3 0-10 7M3 0 10 7M-3 2-8 12M3 2 8 12"/></svg></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section id="work" class="sec sec-full" data-label="Work">
+  <div class="wrap">
+    <div class="sec-head reveal" data-r="up">
+      <p class="caption">04 · Case files</p>
+      <h2 class="h2 split">Selected work <span class="count" id="work-count"></span></h2>
+      <p class="sub">Six new projects from my GitHub this year are marked <span class="burst burst-sm">NEW</span></p>
+    </div>
+    <div class="filters reveal" data-r="up" role="tablist" aria-label="Filter projects" id="filters"></div>
+    <div class="work-grid" id="work-grid"></div>
+  </div>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section id="screens" class="sec sec-screens" data-label="Screens">
+  <div class="screens-sticky">
+    <div class="wrap screens-head">
+      <p class="caption">05 · Live screens</p>
+      <h2 class="h2">See it running.</h2>
+      <p class="sub">Live previews load where the site allows embedding. The others open in a new tab.</p>
+    </div>
+    <div class="screens-track" id="screens-track"></div>
+  </div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section id="resume" class="sec sec-left" data-label="Resume">
+  <div class="wrap resume-grid">
+    <div class="panel reveal" data-r="left">
+      <p class="caption">06 · Résumé</p>
+      <h2 class="h2 split">Two pages. No filler.</h2>
+      <p>Rewritten for 2026: a sharper summary, numbers up front, the new projects (PayXa, CodeXa Studio IDE, NEC Study, SaveXa) and an ATS-friendly layout.</p>
+      <ul class="checks"><li>Founder &amp; technical lead, CodeXa Agency</li><li>Hackathon winner, ByteXL PY-AI-THON</li><li>35+ projects · 29 in production · 13+ clients</li><li>B.Tech Cyber Security · CGPA 7.9</li></ul>
+      <div class="btn-row">
+        <a class="btn btn-red magnetic" href="assets/Ashu-Resume.pdf" download>Download PDF ↓</a>
+        <a class="btn btn-ghost magnetic" href="resume.html" target="_blank" rel="noopener">View online ↗</a>
+      </div>
+    </div>
+    <a class="paper reveal" data-r="pop" href="resume.html" target="_blank" rel="noopener" aria-label="Open resume">
+      <span class="sheet s2"><i></i><i></i><i></i><i></i></span>
+      <span class="sheet s1">
+        <span class="pp-head"><b>CH ARSHAD</b><small>AI · Full-stack · Mobile developer</small></span>
+        <span class="pp-stats"><em>35+</em><em>29</em><em>13+</em><em>27+</em></span>
+        <span class="pp-h">Experience</span><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i>
+        <span class="pp-h">Projects</span><i style="width:95%"></i><i style="width:70%"></i><i style="width:88%"></i><i style="width:60%"></i>
+        <span class="pp-h">Education</span><i style="width:80%"></i>
+      </span>
+      <span class="burst paper-burst">2026<br>EDITION</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play" class="sec sec-center" data-label="City">
+  <div class="wrap">
+    <div class="play-card reveal" data-r="zoom">
+      <p class="caption">07 · The game</p>
+      <h2 class="h2 big split">Swing into my city.</h2>
+      <p class="sub">An explorable 3D city built around my projects. Chain web-swings between towers, run up walls, borrow a car or bike, talk to citizens and find a terminal for every project.</p>
+      <ul class="play-feats">
+        <li><b>01</b>Web-swing chains</li><li><b>02</b>Wall-run &amp; climb</li><li><b>03</b>Drive cars &amp; bikes</li><li><b>04</b>Citizens who react</li><li><b>05</b>21 project terminals</li><li><b>06</b>Missions &amp; web race</li>
+      </ul>
+      <a class="btn btn-red btn-xl magnetic" href="city.html" data-enter-city>Enter City ↗</a>
+      <p class="tiny">Best on desktop with mouse and keyboard. Phones get touch controls.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec sec-right" data-label="FAQ">
+  <div class="wrap">
+    <div class="panel reveal" data-r="right">
+      <p class="caption">08 · Questions</p>
+      <h2 class="h2 split">FAQ.</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="sec sec-left" data-label="Contact">
+  <div class="wrap">
+    <div class="panel reveal" data-r="left">
+      <p class="caption">09 · Send a signal</p>
+      <h2 class="h2 split">Let’s build something.</h2>
+      <p>Tell me what you’re making. I reply within 24 hours.</p>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="f2">
+          <label class="field"><span class="lbl">Name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label class="field"><span class="lbl">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+        </div>
+        <div class="f2">
+          <div class="field"><span class="lbl" id="lbl-type">Project type</span><div class="cselect" data-name="type" data-options="Web app|AI feature / agent|Mobile app|3D / motion website|Internship / role|Something else" aria-labelledby="lbl-type"></div></div>
+          <div class="field"><span class="lbl" id="lbl-budget">Budget</span><div class="cselect" data-name="budget" data-options="Let’s discuss|Under ₹25k|₹25k – ₹1L|₹1L+|USD project" aria-labelledby="lbl-budget"></div></div>
+        </div>
+        <label class="field"><span class="lbl">Message</span><textarea name="message" rows="4" required placeholder="Goal, deadline, links…"></textarea></label>
+        <div class="btn-row">
+          <button class="btn btn-red magnetic" type="submit">Send via email →</button>
+          <button class="btn btn-ghost magnetic" type="button" id="send-wa">Send on WhatsApp</button>
+        </div>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+      <div class="contact-links" id="contact-links"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="foot-brand">ASHU<em>.</em> <span>CH Arshad · South Developer · © 2026</span></p>
+    <p class="credit">Unofficial fan-inspired theme. Hero 3D model “The Amazing Spider Man 2 Rigged Model” by Shitlock_Homeless, CC BY 4.0. Webs, spiders, city, vehicles and UI are original.</p>
+    <a href="#home" class="btn btn-ghost btn-sm">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title"><div class="modal-inner" id="modal-body"></div></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

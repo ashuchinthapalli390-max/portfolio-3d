@@ -1,0 +1,29 @@
+{
+  "author": "Original Blender architecture for Ashu portfolio",
+  "source": "scripts/blender/build_city_landmark.py",
+  "file": "city-landmark.glb",
+  "bytes": 1821964,
+  "sha256": "7622742aff7422fdbcfd0cf180c6bbe5a6b7934340a3797ed98422cfd2e1db88",
+  "draw_calls": 9,
+  "floor_y": 0,
+  "roof_landing_y": 19.74,
+  "front": "+Z",
+  "bounds_glTF": {
+    "x": [
+      -7.2,
+      7.2
+    ],
+    "y": [
+      0,
+      20.41
+    ],
+    "z": [
+      -4.91,
+      6.25
+    ]
+  },
+  "conservative_collision_footprint_metres": [
+    14.4,
+    12.5
+  ]
+}

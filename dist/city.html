@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07080f">
+<title>Ashu’s City — play the portfolio</title>
+<meta name="description" content="An explorable 3D city built around Ashu's projects: web-swing, climb, drive and find every project terminal.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/models/spider-man-cinematic.glb" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/city.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="3D city game"></canvas>
+
+<div id="loader" class="loader">
+  <div class="load-card">
+    <p class="eb">SOUTH DEVELOPER · INTERACTIVE</p>
+    <h1>ASHU’S<br><span>CITY</span></h1>
+    <div class="load-bar"><i></i></div>
+    <p class="load-text">Building the city…</p>
+    <div class="controls-grid">
+      <div><kbd>W A S D</kbd>Move</div><div><kbd>Shift</kbd>Sprint</div><div><kbd>Space</kbd>Jump · hold in air to swing</div>
+      <div><kbd>Q</kbd>Web-zip to where you aim</div><div><kbd>Shift</kbd> into a wall: wall-run</div><div><kbd>F</kbd>Enter / exit car or bike</div>
+      <div><kbd>E</kbd>Talk · open project · race</div><div><kbd>T</kbd> / click: web-pull a car you aim at</div><div><kbd>M</kbd>Map · <kbd>Mouse</kbd>Look · <kbd>Esc</kbd> pause</div>
+    </div>
+    <div class="touch-help">
+      <div><b>Left stick</b>Move (push to the edge to sprint)</div><div><b>Drag right side</b>Look around</div>
+      <div><b>JUMP / WEB</b>Tap to jump · hold in the air to swing</div><div><b>ZIP · PULL</b>Web-zip / pull the car you face</div>
+      <div><b>E · F</b>Talk &amp; open projects · drive</div><div><b>Tap the prompts</b>They are buttons too</div>
+    </div>
+    <p class="rotate-hint">Tip: turn your phone sideways for a wider view.</p>
+    <button id="play" class="play-btn">▶ Tap to play</button>
+    <a href="index.html" class="back">← Back to portfolio</a>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div class="hud-top">
+    <a class="hud-brand" href="index.html" title="Back to portfolio">ASHU<em>.</em></a>
+    <span id="state" class="chip-s">ON FOOT</span><span id="alt" class="chip-s">0 m</span>
+    <button id="map-btn" class="hb" title="Map (M)">🗺</button><button id="help-btn" class="hb" title="Controls (H)">?</button><button id="pause-btn" class="hb" title="Pause">❚❚</button>
+  </div>
+  <section id="missions" class="missions"><header><b>MISSIONS</b><span class="m-count"></span></header><ol></ol><small>Tab to collapse</small></section>
+  <canvas id="minimap" width="190" height="190" aria-label="Minimap"></canvas>
+  <div class="reticle" aria-hidden="true"></div>
+  <div id="prompt" class="prompt" hidden></div>
+  <div id="speed" class="speed" hidden><b>0</b><span>KM/H</span></div>
+  <div id="race" class="race" hidden></div>
+  <div id="bubbles"></div>
+  <div id="touch" class="touch" hidden>
+    <div class="stick"><i></i></div>
+    <div class="tbtns"><button data-key="Q">ZIP</button><button data-key="T">PULL</button><button data-key="E">E</button><button data-key="F">F</button><button data-key="Space" class="big">JUMP<br>WEB</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="panel" class="panel" hidden></div>
+<div id="bigmap" class="overlay" hidden><canvas></canvas><p>Click or press M to close</p></div>
+<div id="help" class="overlay" hidden>
+  <div class="help-card"><button class="x" aria-label="Close">✕</button><h2>CONTROLS</h2>
+    <div class="controls-grid">
+      <div><kbd>W A S D</kbd>Move / drive</div><div><kbd>Shift</kbd>Sprint · boost</div><div><kbd>Space</kbd>Jump; in the air hold it to swing. Keep holding to chain swings; let go to fling</div>
+      <div><kbd>W</kbd> while swinging: pump · <kbd>A</kbd>/<kbd>D</kbd> steer</div><div><kbd>Q</kbd>Web-zip to aimed wall or roof</div><div><kbd>Shift</kbd>+<kbd>W</kbd> into a wall: wall-run. Walk into it: climb. <kbd>Space</kbd> wall-jump</div>
+      <div><kbd>F</kbd>Enter / exit vehicle</div><div><kbd>T</kbd> or left-click: web-pull the car you aim at</div><div><kbd>Space</kbd> in car: handbrake drift</div><div><kbd>E</kbd>Talk · open terminal · start race</div>
+      <div><kbd>M</kbd>Map · <kbd>Tab</kbd> missions</div><div><kbd>Esc</kbd>Pause / release mouse</div><div>Phone: stick + buttons, drag to look</div>
+    </div></div>
+</div>
+<div id="pause" class="overlay" hidden>
+  <div class="help-card"><h2>PAUSED</h2>
+    <div class="pause-btns"><button id="resume" class="play-btn">▶ Resume</button><button id="q-toggle" class="b2"></button><button id="s-toggle" class="b2"></button><button id="reset" class="b2">Reset progress</button><a class="b2" href="index.html">← Back to portfolio</a></div>
+  </div>
+</div>
+<div id="finale" class="overlay" hidden>
+  <div class="help-card fin"><button class="x" aria-label="Close">✕</button><p class="eb">ALL MISSIONS COMPLETE</p><h2>YOU KNOW MY WORK NOW.</h2><p>Thanks for playing. If you liked how this was built, let’s build something for you.</p>
+    <div class="pause-btns"><a class="play-btn" href="index.html#contact">Hire Ashu →</a><a class="b2" href="assets/Ashu-Resume.pdf" download>Download resume</a></div></div>
+</div>
+<script type="module" src="game/main.js"></script>
+</body>
+</html>

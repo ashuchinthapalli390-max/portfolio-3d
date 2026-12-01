@@ -1,0 +1,86 @@
+[
+  {
+    "file": "supercar.glb",
+    "sha256": "ef60f2460ef5b1891a8e332a87331d52c873141f9a93ed5b4c6be8d15f955466",
+    "bytes": 1173196,
+    "blender_xyz_bounds_metres": [
+      [
+        -1.1549999713897705,
+        1.1549999713897705
+      ],
+      [
+        -2.3299999237060547,
+        2.3550000190734863
+      ],
+      [
+        0.0,
+        1.2985000610351562
+      ]
+    ],
+    "dimensions_width_length_height": [
+      2.31,
+      4.685,
+      1.2985
+    ],
+    "front": "+Z",
+    "floor_y": 0,
+    "notes": "Original unbranded Italian wedge-inspired supercar; no official licensed vehicle branding",
+    "mesh_objects": 8
+  },
+  {
+    "file": "sport-sedan.glb",
+    "sha256": "4a589a3b0f25fcb589c71de2fba23e368cd8a7d4dafe41046cd222832aa326f4",
+    "bytes": 1132976,
+    "blender_xyz_bounds_metres": [
+      [
+        -1.1549999713897705,
+        1.1549999713897705
+      ],
+      [
+        -2.3299999237060547,
+        2.3550000190734863
+      ],
+      [
+        0.0,
+        1.4585000276565552
+      ]
+    ],
+    "dimensions_width_length_height": [
+      2.31,
+      4.685,
+      1.4585
+    ],
+    "front": "+Z",
+    "floor_y": 0,
+    "notes": "Original unbranded European performance sport sedan; no official licensed vehicle branding",
+    "mesh_objects": 8
+  },
+  {
+    "file": "sport-bike.glb",
+    "sha256": "143a6eb338efae3c37ae11b114cb033becc10175a52b06c66dec5ba3d6d1726c",
+    "bytes": 777344,
+    "blender_xyz_bounds_metres": [
+      [
+        -0.42739537358283997,
+        0.42739537358283997
+      ],
+      [
+        -1.1099998950958252,
+        1.1099998950958252
+      ],
+      [
+        2.9802322387695312e-08,
+        1.434999942779541
+      ]
+    ],
+    "dimensions_width_length_height": [
+      0.8548,
+      2.22,
+      1.435
+    ],
+    "front": "+Z",
+    "floor_y": 0,
+    "notes": "Original unbranded orange trellis naked sport motorcycle, no official KTM branding",
+    "mesh_objects": 8
+  }
+]

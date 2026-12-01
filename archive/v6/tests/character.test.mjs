@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const root=new URL('../dist/',import.meta.url),three=new URL('assets/vendor/three.module.js',root).href;
+const asModule=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const util=asModule(fs.readFileSync(new URL('assets/vendor/BufferGeometryUtils.js',root),'utf8').replace("from 'three'",`from '${three}'`));
+const loader=asModule(fs.readFileSync(new URL('assets/vendor/GLTFLoader.js',root),'utf8').replace("from 'three'",`from '${three}'`).replace("from './BufferGeometryUtils.js'",`from '${util}'`));
+const {GLTFLoader}=await import(loader),THREE=await import(three);const {createCharacterRig,movementPose}=await import(asModule(fs.readFileSync(new URL('character-rig.js',root),'utf8').replace("from 'three'",`from '${three}'`)));
+globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:2048,height:2048,close(){}});globalThis.ProgressEvent=class{};
+const bytes=fs.readFileSync(new URL('assets/models/spider-man.glb',root));assert.equal(bytes.subarray(0,4).toString(),'glTF');assert(bytes.length<4500000);
+const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');const rig=createCharacterRig(gltf.scene),character=new THREE.Group();character.scale.setScalar(.94);character.add(rig.holder);character.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(character);assert(Math.abs(bounds.min.y)<.001);assert(Math.abs(bounds.max.y-2.256)<.01);assert(Object.keys(rig.bones).length>50);assert(rig.bones.LeftHand);assert(rig.bones.RightLeg);
+const reach=movementPose({travel:{progress:.4}});const standing=movementPose();rig.apply(standing,character);character.updateMatrixWorld(true);const start=rig.bones.LeftHand.bone.getWorldPosition(new THREE.Vector3());rig.apply(reach,character);character.updateMatrixWorld(true);const end=rig.bones.LeftHand.bone.getWorldPosition(new THREE.Vector3());assert(start.distanceTo(end)>.3);rig.apply(reach,character);character.updateMatrixWorld(true);assert(rig.bones.LeftHand.bone.getWorldPosition(new THREE.Vector3()).distanceTo(end)<1e-6,'Poses must not accumulate deformation');
+for(const phase of [.02,.2,.5,.8,.94]){const pose=movementPose({travel:{progress:phase}});rig.apply(pose,character);character.updateMatrixWorld(true);for(const {bone} of Object.values(rig.bones)){assert(bone.quaternion.toArray().every(Number.isFinite));assert(bone.getWorldPosition(new THREE.Vector3()).toArray().every(Number.isFinite));}}
+assert(movementPose({travel:{progress:.93}}).crouch>0);assert.notDeepEqual(movementPose({jump:{progress:.4}}),standing);assert.notEqual(movementPose({moving:true,time:.1}).leftHip,0);
+console.log('PASS: optimized GLB parses with real Three.js; anatomical scale, 50+ bones, moving hand, non-accumulating poses, finite takeoff/reach/release/landing/jump states. Image decoding and GPU rendering mocked.');

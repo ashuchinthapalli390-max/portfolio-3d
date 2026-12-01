@@ -1,0 +1,145 @@
+{
+  "revision": "v6 continuous sculpt surfaces and facial planes",
+  "references": "User supplied Spider-Man villains reference, black symbiote suit reference and Doom poster inspected for silhouette/color inspiration; original mesh generation only",
+  "author": "Original procedural modeling by Codex for Ashu portfolio",
+  "license": "Original project assets; not extracted from films or games. Character names and design inspiration refer to their respective fictional characters. No third-party meshes or textures used.",
+  "axis": "Export glTF Y up, front +Z; feet at y=0",
+  "files": {
+    "venom.glb": {
+      "bytes": 1447588,
+      "sha256": "58ef919865b4942b8db2223db1280ea9bc87f92ae7f5b00d9f7a245aec6d9b14",
+      "blender_dimensions_xyz": [
+        2.247,
+        0.62,
+        2.938
+      ],
+      "pivot_nodes": [
+        "Cast_venom",
+        "Hips",
+        "Chest",
+        "Head",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightUpLeg",
+        "RightLeg"
+      ],
+      "source": "scripts/blender/Campaign_venom.blend"
+    },
+    "lizard.glb": {
+      "bytes": 2450492,
+      "sha256": "ffd8166862e138e47d749b72423a02859c90e7e4837dcc4a14b1516d4483eb32",
+      "blender_dimensions_xyz": [
+        2.007,
+        2.855,
+        3.0
+      ],
+      "pivot_nodes": [
+        "Cast_lizard",
+        "Hips",
+        "Chest",
+        "Head",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightUpLeg",
+        "RightLeg",
+        "Tail",
+        "Tail_1",
+        "Tail_2",
+        "Tail_3",
+        "Tail_4"
+      ],
+      "source": "scripts/blender/Campaign_lizard.blend"
+    },
+    "electro.glb": {
+      "bytes": 1319100,
+      "sha256": "541ed77106130fbafd99183286196a07d5e4d4349efba72655f13f85d7876655",
+      "blender_dimensions_xyz": [
+        1.76,
+        0.619,
+        2.654
+      ],
+      "pivot_nodes": [
+        "Cast_electro",
+        "Hips",
+        "Chest",
+        "Head",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightUpLeg",
+        "RightLeg"
+      ],
+      "source": "scripts/blender/Campaign_electro.blend"
+    },
+    "doom.glb": {
+      "bytes": 1644200,
+      "sha256": "f7ae2c7494bc30364cbd0f45bd27b815a1ee990f6e5a39ba9f746d8f2b4454b5",
+      "blender_dimensions_xyz": [
+        1.808,
+        0.915,
+        2.77
+      ],
+      "pivot_nodes": [
+        "Cast_doom",
+        "Hips",
+        "Chest",
+        "Head",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightUpLeg",
+        "RightLeg",
+        "Cape"
+      ],
+      "source": "scripts/blender/Campaign_doom.blend"
+    },
+    "rescue-civilian.glb": {
+      "bytes": 569944,
+      "sha256": "819b8846b13c73ba5ea75e4981e80e39faa56b738d7501bbc03f3770cb0c22da",
+      "blender_dimensions_xyz": [
+        0.944,
+        0.51,
+        2.405
+      ],
+      "pivot_nodes": [
+        "Cast_rescue_civilian",
+        "Hips",
+        "Chest",
+        "Head",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftUpLeg",
+        "LeftLeg",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightUpLeg",
+        "RightLeg"
+      ],
+      "source": "scripts/blender/Campaign_rescue_civilian.blend"
+    }
+  }
+}

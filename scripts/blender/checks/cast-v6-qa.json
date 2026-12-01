@@ -1,0 +1,48 @@
+{
+  "revision": 6,
+  "inspection": "GLB loader parsed all assets, actual geometry bounds preserved by per-pivot batching, feet grounded, hands follow arm pivots; CPU Blender Cycles 448x576 14samples viewed contact sheet",
+  "gpu_import": "unverified",
+  "visual_quality": "Original stylized procedural meshes, not photorealistic film models",
+  "files": {
+    "venom": {
+      "sha256": "58ef919865b4942b8db2223db1280ea9bc87f92ae7f5b00d9f7a245aec6d9b14",
+      "bytes": 1447588,
+      "triangles": 76046,
+      "pivot_count": 14,
+      "cpu_render": "scripts/blender/checks/venom.png",
+      "render_sha256": "00c41e459e63fd75d29d4805779d8569e00edea0c7b43128f103c8c584198e3f"
+    },
+    "lizard": {
+      "sha256": "ffd8166862e138e47d749b72423a02859c90e7e4837dcc4a14b1516d4483eb32",
+      "bytes": 2450492,
+      "triangles": 117812,
+      "pivot_count": 19,
+      "cpu_render": "scripts/blender/checks/lizard.png",
+      "render_sha256": "49936f7d1f62715252d2c4ff6e02964c2dc1cb73c48ebe5ee29f09ffcfcb4a58"
+    },
+    "electro": {
+      "sha256": "541ed77106130fbafd99183286196a07d5e4d4349efba72655f13f85d7876655",
+      "bytes": 1319100,
+      "triangles": 70656,
+      "pivot_count": 14,
+      "cpu_render": "scripts/blender/checks/electro.png",
+      "render_sha256": "ea1d7b3e1ffce7830f965d918ab6ceb1321cd5eb3052c00115b1c45dc6f0f266"
+    },
+    "doom": {
+      "sha256": "f7ae2c7494bc30364cbd0f45bd27b815a1ee990f6e5a39ba9f746d8f2b4454b5",
+      "bytes": 1644200,
+      "triangles": 88708,
+      "pivot_count": 15,
+      "cpu_render": "scripts/blender/checks/doom.png",
+      "render_sha256": "709305e454c67743de9d2dc5ef696181212bb0300a2c7447d9eabe77ca8a504d"
+    },
+    "rescue-civilian": {
+      "sha256": "819b8846b13c73ba5ea75e4981e80e39faa56b738d7501bbc03f3770cb0c22da",
+      "bytes": 569944,
+      "triangles": 27000,
+      "pivot_count": 14,
+      "cpu_render": "scripts/blender/checks/rescue-civilian.png",
+      "render_sha256": "5defbdf21c0605577ef0346005e9bd3895cbc5d8666c79d0dafb53379b52a3c1"
+    }
+  }
+}

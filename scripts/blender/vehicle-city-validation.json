@@ -1,0 +1,118 @@
+[
+  {
+    "file": "supercar.glb",
+    "bytes": 1173196,
+    "sha256": "ef60f2460ef5b1891a8e332a87331d52c873141f9a93ed5b4c6be8d15f955466",
+    "triangles": 28132,
+    "materials": 8,
+    "imported_dimensions_blender_width_length_height": [
+      2.31,
+      4.685,
+      1.2985
+    ],
+    "imported_bounds_blender_xyz": [
+      [
+        -1.1549999713897705,
+        1.1549999713897705
+      ],
+      [
+        -2.3299999237060547,
+        2.3550000190734863
+      ],
+      [
+        -4.0429344494441466e-07,
+        1.2985000610351562
+      ]
+    ],
+    "embedded_buffers": true,
+    "cpu_blender_import": "pass",
+    "browser_gpu_import": "not verified"
+  },
+  {
+    "file": "sport-sedan.glb",
+    "bytes": 1132976,
+    "sha256": "4a589a3b0f25fcb589c71de2fba23e368cd8a7d4dafe41046cd222832aa326f4",
+    "triangles": 27568,
+    "materials": 8,
+    "imported_dimensions_blender_width_length_height": [
+      2.31,
+      4.685,
+      1.4585
+    ],
+    "imported_bounds_blender_xyz": [
+      [
+        -1.1549999713897705,
+        1.1549999713897705
+      ],
+      [
+        -2.3299999237060547,
+        2.3550000190734863
+      ],
+      [
+        -4.0429344494441466e-07,
+        1.4585000276565552
+      ]
+    ],
+    "embedded_buffers": true,
+    "cpu_blender_import": "pass",
+    "browser_gpu_import": "not verified"
+  },
+  {
+    "file": "sport-bike.glb",
+    "bytes": 777344,
+    "sha256": "143a6eb338efae3c37ae11b114cb033becc10175a52b06c66dec5ba3d6d1726c",
+    "triangles": 22740,
+    "materials": 8,
+    "imported_dimensions_blender_width_length_height": [
+      0.8548,
+      2.22,
+      1.435
+    ],
+    "imported_bounds_blender_xyz": [
+      [
+        -0.4273952543735504,
+        0.42739561200141907
+      ],
+      [
+        -1.1099998950958252,
+        1.1099998950958252
+      ],
+      [
+        0.0,
+        1.4350000619888306
+      ]
+    ],
+    "embedded_buffers": true,
+    "cpu_blender_import": "pass",
+    "browser_gpu_import": "not verified"
+  },
+  {
+    "file": "city-landmark.glb",
+    "bytes": 1821964,
+    "sha256": "7622742aff7422fdbcfd0cf180c6bbe5a6b7934340a3797ed98422cfd2e1db88",
+    "triangles": 32276,
+    "materials": 9,
+    "imported_dimensions_blender_width_length_height": [
+      14.4,
+      11.16,
+      20.41
+    ],
+    "imported_bounds_blender_xyz": [
+      [
+        -7.199999809265137,
+        7.199999809265137
+      ],
+      [
+        -6.249999523162842,
+        4.909999847412109
+      ],
+      [
+        0.0,
+        20.410001754760742
+      ]
+    ],
+    "embedded_buffers": true,
+    "cpu_blender_import": "pass",
+    "browser_gpu_import": "not verified"
+  }
+]

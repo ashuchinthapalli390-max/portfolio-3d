@@ -1,0 +1,36 @@
+{
+  "hero_clips": {
+    "perch": {
+      "frame": 12,
+      "nonroot_max_location": 0.0047703427055394,
+      "max_bone_scale_error": 1.2636184692382812e-05,
+      "bones": 66
+    },
+    "swing": {
+      "frame": 36,
+      "nonroot_max_location": 0.006195595621499661,
+      "max_bone_scale_error": 1.2755393981933594e-05,
+      "bones": 66
+    },
+    "run": {
+      "frame": 6,
+      "nonroot_max_location": 0.00461984801021599,
+      "max_bone_scale_error": 1.2755393981933594e-05,
+      "bones": 66
+    },
+    "punch": {
+      "frame": 9,
+      "nonroot_max_location": 0.004580484298678982,
+      "max_bone_scale_error": 1.2755393981933594e-05,
+      "bones": 66
+    },
+    "kick": {
+      "frame": 9,
+      "nonroot_max_location": 0.004580484298678982,
+      "max_bone_scale_error": 1.2755393981933594e-05,
+      "bones": 66
+    }
+  },
+  "cast_contact_sheet": "scripts/blender/checks/cast-contact-sheet.jpg",
+  "hero_contact_sheet": "scripts/blender/checks/hero-contact-sheet.jpg"
+}

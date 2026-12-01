@@ -1,0 +1,32 @@
+{
+  "file": "spider-man-cinematic.glb",
+  "bytes": 4719544,
+  "sha256": "d0135a044a15d449e5b42ea5a829d5e3438a192b6ec3111016a56718ce6c0473",
+  "clips": {
+    "climb": 1.5,
+    "dodge": 0.6666666865348816,
+    "entry": 4.583333492279053,
+    "idle": 3.0,
+    "jump": 1.0,
+    "kick": 1.0833333730697632,
+    "landing": 0.5833333134651184,
+    "mantle": 0.8333333134651184,
+    "perch": 2.0,
+    "punch": 0.9166666865348816,
+    "run": 1.0,
+    "sit": 3.0,
+    "swing": 3.0,
+    "walk": 1.3333333730697632,
+    "webshot": 0.8333333134651184
+  },
+  "max_nonroot_translation_variation_m": 0,
+  "max_loop_quaternion_seam": {
+    "climb": 0,
+    "idle": 0,
+    "run": 0,
+    "sit": 0,
+    "swing": 0,
+    "walk": 0
+  },
+  "gpu_import": "unverified"
+}

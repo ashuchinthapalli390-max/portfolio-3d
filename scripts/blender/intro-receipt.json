@@ -1,0 +1,13 @@
+{
+  "source": "scripts/blender/build_spider_intro.py",
+  "scene": "scripts/blender/Spider_Intro_Source.blend",
+  "movie": "dist/assets/campaign/intro-spider.mp4",
+  "movie_sha256": "e2ffba0745035e5a3c5914e619a76bebaf41f5863ffacd2f53de6ce3c3db573c",
+  "movie_bytes": 116380,
+  "frames": 48,
+  "fps": 24,
+  "duration_seconds": 2,
+  "render_provenance": "Movie encoded from retained v6 Blender CPU-rendered frames. Editable geometry source reconstructed after source workspace loss; exact pixel-identical re-render is not asserted.",
+  "encoding": "ffmpeg -framerate 24 -i scripts/blender/intro-frames/spider-%04d.png -c:v libx264 -crf 22 -pix_fmt yuv420p -movflags +faststart dist/assets/campaign/intro-spider.mp4",
+  "retained_source_frames": "scripts/blender/intro-frames/spider-%04d.png"
+}
