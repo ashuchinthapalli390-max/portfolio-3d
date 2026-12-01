@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs 8000",
+    "build": "npm run check",
     "check": "node --check dist/data.js && node --check dist/js/site.js && node --check dist/js/scene3d.js && node --check dist/js/citygen.js && node --check dist/js/hero.js && node --check dist/game/main.js && node --check dist/game/player.js && node --check dist/game/vehicles.js && node --check dist/game/npc.js && node --check dist/game/world.js && node --check dist/game/input.js",
     "test": "node --import ./tests/three-loader.mjs --test tests/content.test.mjs tests/city.test.mjs"
   }

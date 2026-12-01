@@ -10,6 +10,10 @@ npm start            # serves dist/ at http://localhost:8000 (node scripts/serve
 
 Use HTTP, not `file://`: the site uses ES modules and loads GLB models.
 
+## Deploy (Vercel)
+
+`vercel.json` tells Vercel to serve the `dist/` folder (the site lives there, not in the repo root). The build step only runs `npm run check`. Every push to `main` redeploys.
+
 ## Pages
 
 | Page | What it is |
