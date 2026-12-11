@@ -52,7 +52,7 @@ function screenView(p) {
   return `<div class="screen-poster"><h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p>${p.embed ? '<span class="tiny">Live preview loads when centred</span>' : `<a class="btn btn-ghost btn-sm" href="${p.url}" target="_blank" rel="noopener">Open live site ↗</a>`}</div>`;
 }
 function renderScreens() {
-  const list = projects.filter(p => (p.url && p.url !== 'https://nexa-ai.xyz') || p.id === 'nexa-ai').filter((p, i, a) => a.findIndex(q => q.url === p.url) === i);
+  const list = projects.filter(p => p.url).filter((p, i, a) => a.findIndex(q => q.url === p.url) === i);
   $('#screens-track').innerHTML = list.map(p => `<figure class="screen" style="--c:${p.color}" data-id="${p.id}">
     <div class="screen-bar"><i></i><i></i><i></i><span class="screen-url">${esc(host(p.url))}</span></div>
     <div class="screen-view">${screenView(p)}</div>

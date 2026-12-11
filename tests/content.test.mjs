@@ -7,7 +7,8 @@ const dist = new URL('../dist/', import.meta.url);
 const read = p => fs.readFileSync(new URL(p, dist), 'utf8');
 
 test('projects are complete and unique', () => {
-  assert.equal(projects.length, 21);
+  assert.equal(projects.length, 18);
+  for (const gone of ['nexa-ai', 'nodewave', 'cloudewave']) assert.ok(!projects.some(p => p.id === gone), `${gone} removed`);
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   for (const p of projects) {
     for (const k of ['name', 'category', 'role', 'tagline', 'summary', 'description']) assert.ok(p[k], `${p.id}.${k}`);
